@@ -38,7 +38,7 @@ body {
   font-weight: 700;
   font-size: 20px;
   color: rgba(36, 45, 53, 1);
-  margin-bottom: 5px;
+  margin-bottom: 20px;
 }
 .table-container {
   width: 100%;
@@ -81,6 +81,37 @@ body {
 .table-body {
   line-height: 40px;
 }
+.add-transaction-btn {
+  padding: 10px 20px;
+  background-color: rgba(14, 51, 243, 1);
+  border-radius: 8px;
+  border: none;
+  font-size: 20px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 17px;
+  margin-top: 14px;
+}
+.modal-content {
+  width: 520px;
+  height: 388px;
+  border-radius: 5px;
+  background-color: rgba(255, 255, 255, 1);
+  position: fixed;
+}
+.modal-overlay {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+}
 /*تبلت*/
 @media (max-width: 1023px) {
   .table-container {
@@ -93,6 +124,7 @@ body {
     font-size: 17px;
   }
 }
+
 /*موبایل*/
 @media (max-width: 767px) {
   .mobile-only-unit {
@@ -162,6 +194,9 @@ body {
     position: absolute;
     right: 20px;
     padding-bottom: 30px;
+  }
+  .table-toolbar {
+    width: 90%;
   }
 }
 

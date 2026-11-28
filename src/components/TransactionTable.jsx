@@ -1,10 +1,35 @@
 import { transactions } from '../data/transactions';
 import './TransactionTable.css';
+import { useState } from 'react';
 const TransactionTable = () => {
+  const [showModal, setShowModal] = useState(false);
+  const handleModal = (status) => {
+    setShowModal(status);
+  };
+  const renderModal = () => {
+    return (
+      <div className="modal-overlay">
+        <div className="modal-content">
+          <h2>افزودن تراکنش</h2>
+        </div>
+      </div>
+    );
+  };
   return (
     <div className="app-wrapper">
       <div className="table-container">
-        <h1 className="page-title">تراکنش‌ها</h1>
+        {showModal && renderModal()}
+        <div className="table-toolbar">
+          <h1 className="page-title">تراکنش‌ها</h1>
+          <button
+            className="add-transaction-btn"
+            onClick={() => handleModal(true)}
+          >
+            <img src="./imgs/Plus.png" alt="plus" />
+            افزودن تراکنش
+          </button>
+        </div>
+
         <table className="transaction-table" dir="rtl" lang="fa">
           <thead className="table-head">
             <tr>
@@ -51,4 +76,4 @@ const TransactionTable = () => {
 };
 export default TransactionTable;
 
-/***/
+
