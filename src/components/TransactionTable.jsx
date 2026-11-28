@@ -1,6 +1,7 @@
 import { transactions } from '../data/transactions';
 import './TransactionTable.css';
 import { useState } from 'react';
+import AddTransactionForm from './AddTransactionForm';
 const TransactionTable = () => {
   const [showModal, setShowModal] = useState(false);
   const handleModal = (status) => {
@@ -10,7 +11,11 @@ const TransactionTable = () => {
     return (
       <div className="modal-overlay">
         <div className="modal-content">
-          <h2>افزودن تراکنش</h2>
+          <div className="close-icon">
+            <h2 className="form-title">افزودن تراکنش</h2>
+            <img src="./imgs/Vector.png " alt="ایکون ضربدر" />
+          </div>
+          <AddTransactionForm />
         </div>
       </div>
     );
@@ -66,6 +71,7 @@ const TransactionTable = () => {
                   )}
                 </td>
                 <td className="description-cell">{item.description}</td>
+                <img src="./imgs/Delete.png" alt="" />
               </tr>
             ))}
           </tbody>
@@ -75,5 +81,3 @@ const TransactionTable = () => {
   );
 };
 export default TransactionTable;
-
-
