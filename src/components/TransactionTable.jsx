@@ -13,7 +13,11 @@ const TransactionTable = () => {
         <div className="modal-content">
           <div className="close-icon">
             <h2 className="form-title">افزودن تراکنش</h2>
-            <img src="./imgs/Vector.png " alt="ایکون ضربدر" />
+            <img
+              src="./imgs/Vector.png "
+              alt="ایکون ضربدر"
+              className="close-icon-modal"
+            />
           </div>
           <AddTransactionForm />
         </div>
@@ -34,10 +38,9 @@ const TransactionTable = () => {
             افزودن تراکنش
           </button>
         </div>
-
         <table className="transaction-table" dir="rtl" lang="fa">
           <thead className="table-head">
-            <tr>
+            <tr className="table-header-row">
               <th className="table-header">تاریخ</th>
               <th className="table-header">درآمد (تومان)</th>
               <th className="table-header">هزینه (تومان)</th>
@@ -47,7 +50,9 @@ const TransactionTable = () => {
           <tbody className="table-body">
             {transactions.map((item) => (
               <tr key={item.id} className="table-row">
-                <td className="table-cell table-date">{item.date}</td>
+                <td className="table-cell table-date common-cell">
+                  {item.date}
+                </td>
                 <td className="income table-cell">
                   {item.type === 'income' ? (
                     <>
@@ -59,7 +64,7 @@ const TransactionTable = () => {
                     ''
                   )}
                 </td>
-                <td className="expense table-cell">
+                <td className="expense table-cell common-cell">
                   {item.type === 'expense' ? (
                     <>
                       {' '}
@@ -70,8 +75,16 @@ const TransactionTable = () => {
                     ''
                   )}
                 </td>
-                <td className="description-cell">{item.description}</td>
-                <img src="./imgs/Delete.png" alt="" />
+                <td className="description-cell common-cell">
+                  {item.description}
+                </td>
+                <div className="delete-icon-box">
+                  <img
+                    src="./imgs/Delete.png"
+                    alt="ایکون حظف کردن"
+                    className="delete-icon"
+                  />
+                </div>
               </tr>
             ))}
           </tbody>

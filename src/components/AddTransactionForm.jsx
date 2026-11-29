@@ -5,19 +5,17 @@ const AddTransactionForm = () => {
         <label className="form-label" for="transaction-data">
           تاریخ
         </label>
-        <div className="date-input-wrapper">
-          <input
-            className="form-input "
-            type="text"
-            name="date"
-            id="transaction-data"
-          />
-          <img
-            src="/imgs/Calendar.png"
-            alt="آیکون تقویم"
-            className="transaction-icon"
-          />
-        </div>
+        <input
+          className="form-input modal-form-input"
+          type="text"
+          name="date"
+          id="transaction-data"
+        />
+        <img
+          src="/imgs/Calendar.png"
+          alt="آیکون تقویم"
+          className="transaction-icon"
+        />
       </div>
       <div className="form-group">
         <label className="form-label" for="transaction-amount">
@@ -33,7 +31,7 @@ const AddTransactionForm = () => {
       <div className="transaction-type">
         <label className="form-label">نوع تراکنش</label>
         <div className="radio-options">
-          <div className="radio-option">
+          <div className="radio-option  income-choice">
             <input
               className="radio-input"
               type="radio"
@@ -65,10 +63,10 @@ const AddTransactionForm = () => {
         />
       </div>
       <div className="form-actions">
-        <button type="button" className="cancel-button">
+        <button type="button" className="cancel-button modal-button">
           انصراف
         </button>
-        <button type="submit" className="submit-button">
+        <button type="submit" className="submit-button modal-button">
           ثبت
         </button>
       </div>

@@ -54,8 +54,19 @@ body {
   font-size: 16px;
   font-weight: 500;
   color: rgba(107, 117, 128, 1);
-  border-bottom: 1px solid rgba(160, 204, 248, 1);
   padding-bottom: 15px;
+  padding-left: 35px;
+}
+.table-head {
+  position: relative;
+}
+.table-header-row::after {
+  content: '';
+  border-bottom: 1px solid red;
+  position: absolute;
+  width: 100%;
+  bottom: 3px;
+  right: 2px;
 }
 .table-cell {
   font-size: 15px;
@@ -105,14 +116,22 @@ body {
   height: 395px;
   border-radius: 5px;
   background-color: rgba(255, 255, 255, 1);
-  position: fixed;
+  margin-top: 50px;
   box-shadow: 0 9px 28px rgba(0, 0, 0, 0.05);
+  z-index: 3;
 }
 .modal-overlay {
   display: flex;
   justify-content: center;
   align-items: start;
   margin-right: 10px;
+  background-color: rgba(0, 0, 0, 0.45);
+  z-index: 12;
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
 }
 .form-input {
   width: 312px;
@@ -122,15 +141,10 @@ body {
   border: 1px solid rgba(220, 223, 227, 1);
 }
 .form-group {
+  width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-}
-.date-input-wrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: end;
-  justify-content: end;
   position: relative;
 }
 .transaction-icon {
@@ -197,6 +211,10 @@ body {
   flex-direction: column;
   gap: 20px;
 }
+.delete-icon {
+  padding-top: 5px;
+  padding-right: 30px;
+}
 /*تبلت*/
 @media (max-width: 1023px) {
   .table-container {
@@ -207,6 +225,9 @@ body {
   .table-cell,
   .description-cell {
     font-size: 17px;
+  }
+  .modal-content {
+    margin-top: 18px;
   }
 }
 /*موبایل*/
@@ -282,7 +303,57 @@ body {
   .table-toolbar {
     width: 90%;
   }
+  .form-input {
+    width: 70%;
+  }
+  .form-title {
+    font-size: 14px;
+  }
+  .form-label {
+    font-size: 14px;
+  }
+  .close-icon-modal {
+    display: none;
+  }
+  .close-icon {
+    justify-content: center;
+  }
+  .modal-overlay {
+    align-items: end;
+  }
+  .modal-content {
+    max-width: 100%;
+    height: auto;
+    padding-bottom: 20px;
+  }
+  .delete-icon {
+    padding-top: 30px;
+  }
+  .delete-icon-box {
+    width: 85%;
+    display: flex;
+    justify-content: end;
+  }
+  .modal-button {
+    width: 50%;
+    height: 40px;
+  }
+  .form-actions {
+    gap: 15px;
+    margin-top: 5px;
+  }
+  .transaction-form {
+    padding: 0 15px 0 20px;
+    gap: 13px;
+  }
+  .form-title {
+    margin-top: 30px;
+  }
+  .modal-content {
+    width: 100%;
+    border-radius: 16px 16px 0 0;
+  }
+  .radio-options {
+    width: 72%;
+  }
 }
-
-
-
