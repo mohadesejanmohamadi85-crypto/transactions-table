@@ -62,7 +62,7 @@ body {
 }
 .table-header-row::after {
   content: '';
-  border-bottom: 1px solid red;
+  border-bottom: 1px solid rgba(160, 204, 248, 1);
   position: absolute;
   width: 100%;
   bottom: 3px;

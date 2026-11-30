@@ -19,11 +19,18 @@ const TransactionTable = () => {
               className="close-icon-modal"
             />
           </div>
-          <AddTransactionForm />
+          <AddTransactionForm addTransaction={handleAddTransaction} />
         </div>
       </div>
     );
   };
+  const [transactionsList, setTransactions] = useState(transactions);
+  const handleAddTransaction = (newTransaction) => {
+  setTransactions((prevTransactions) => [
+    ...prevTransactions,
+    newTransaction
+  ]);
+};
   return (
     <div className="app-wrapper">
       <div className="table-container">
@@ -48,7 +55,7 @@ const TransactionTable = () => {
             </tr>
           </thead>
           <tbody className="table-body">
-            {transactions.map((item) => (
+            {transactionsList.map((item) => (
               <tr key={item.id} className="table-row">
                 <td className="table-cell table-date common-cell">
                   {item.date}

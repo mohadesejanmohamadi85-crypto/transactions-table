@@ -1,6 +1,21 @@
-const AddTransactionForm = () => {
+import { useState } from 'react';
+const AddTransactionForm = ({ addTransaction }) => {
+  const [date, setDate] = useState('');
+  const [amount, setAmount] = useState('');
+  const [type, setType] = useState('');
+  const [description, setDescription] = useState('');
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const newTransaction = {
+      date,
+      amount,
+      type,
+      description,
+    };
+    addTransaction(newTransaction);
+  };
   return (
-    <form className="transaction-form">
+    <form className="transaction-form" onSubmit={handleSubmit}>
       <div className="form-group">
         <label className="form-label" for="transaction-data">
           تاریخ
@@ -10,6 +25,8 @@ const AddTransactionForm = () => {
           type="text"
           name="date"
           id="transaction-data"
+          value={date}
+          onChange={(event) => setDate(event.target.value)}
         />
         <img
           src="/imgs/Calendar.png"
@@ -26,6 +43,8 @@ const AddTransactionForm = () => {
           type="number"
           id="transaction-amount"
           name="amount"
+          value={amount}
+          onChange={(event) => setAmount(event.target.value)}
         />
       </div>
       <div className="transaction-type">
@@ -37,6 +56,8 @@ const AddTransactionForm = () => {
               type="radio"
               name="type"
               value="income"
+              checked={type === 'income'}
+              onChange={(event) => setType(event.target.value)}
             />
             <label className="form-label">درآمد</label>
           </div>
@@ -46,6 +67,8 @@ const AddTransactionForm = () => {
               type="radio"
               name="type"
               value="expense"
+              checked={type === 'expense'}
+              onChange={(event) => setType(event.target.value)}
             />
             <label className="form-label">هزینه</label>
           </div>
@@ -60,6 +83,8 @@ const AddTransactionForm = () => {
           type="text"
           id="transaction-description"
           name="description"
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
         />
       </div>
       <div className="form-actions">
