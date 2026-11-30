@@ -1,5 +1,5 @@
 import { useState } from 'react';
-const AddTransactionForm = ({ addTransaction }) => {
+const AddTransactionForm = ({ addTransaction, handleModal }) => {
   const [date, setDate] = useState('');
   const [amount, setAmount] = useState('');
   const [type, setType] = useState('');
@@ -13,6 +13,7 @@ const AddTransactionForm = ({ addTransaction }) => {
       description,
     };
     addTransaction(newTransaction);
+    handleModal(false);
   };
   return (
     <form className="transaction-form" onSubmit={handleSubmit}>
@@ -88,7 +89,11 @@ const AddTransactionForm = ({ addTransaction }) => {
         />
       </div>
       <div className="form-actions">
-        <button type="button" className="cancel-button modal-button">
+        <button
+          type="button"
+          className="cancel-button modal-button"
+          onClick={() => handleModal(false)}
+        >
           انصراف
         </button>
         <button type="submit" className="submit-button modal-button">
