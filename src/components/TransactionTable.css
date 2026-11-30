@@ -237,6 +237,9 @@ body {
   gap: 10px;
   margin-bottom: 60px;
 }
+.line-icon{
+  display: none;
+}
 /*تبلت*/
 @media (max-width: 1023px) {
   .table-container {
@@ -336,6 +339,8 @@ body {
     display: none;
   }
   .close-icon {
+    display: flex;
+    flex-direction: column;
     justify-content: center;
   }
   .modal-overlay {
@@ -384,5 +389,8 @@ body {
   }
   .table-toolbar {
     padding: 10px 20px;
+  }
+  .line-icon{
+    display: block;
   }
 }

@@ -11,6 +11,11 @@ const TransactionTable = ({ transactionsList, addTransaction }) => {
       <div className="modal-overlay">
         <div className="modal-content">
           <div className="close-icon">
+             <img
+              src="./imgs/Line 1.png"
+              alt="آیکون خط"
+              className="line-icon"
+            />
             <h2 className="form-title">افزودن تراکنش</h2>
             <img
               src="./imgs/Vector.png"
@@ -36,7 +41,7 @@ const TransactionTable = ({ transactionsList, addTransaction }) => {
             className="add-transaction-btn"
             onClick={() => handleModal(true)}
           >
-            <img src="./imgs/Plus.png" alt="plus" />
+            <img src="./imgs/pluss.png" alt="plus" />
             افزودن تراکنش
           </button>
         </div>
