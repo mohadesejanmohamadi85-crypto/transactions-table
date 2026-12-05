@@ -9,10 +9,16 @@ const App = () => {
       newTransaction,
     ]);
   };
+  const handleDelete = (id) => {
+  setTransactions((transactions) =>
+    transactions.filter((item) => item.id !== id)
+  );
+};
   return (
     <TransactionTable
       transactionsList={transactionsList}
       addTransaction={handleAddTransaction}
+      handleDelete={handleDelete}
     />
   );
 };

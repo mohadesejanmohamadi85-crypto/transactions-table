@@ -1,40 +1,21 @@
 import './TransactionTable.css';
+import Modal from './Modal';
 import { useState } from 'react';
-import AddTransactionForm from './AddTransactionForm';
-const TransactionTable = ({ transactionsList, addTransaction }) => {
+const TransactionTable = ({
+  transactionsList,
+  addTransaction,
+  handleDelete,
+}) => {
   const [showModal, setShowModal] = useState(false);
   const handleModal = (status) => {
     setShowModal(status);
   };
-  const renderModal = () => {
-    return (
-      <div className="modal-overlay">
-        <div className="modal-content">
-          <div className="close-icon">
-             <img
-              src="./imgs/Line 1.png"
-              alt="آیکون خط"
-              className="line-icon"
-            />
-            <h2 className="form-title">افزودن تراکنش</h2>
-            <img
-              src="./imgs/Vector.png"
-              alt="آیکون ضربدر"
-              className="close-icon-modal"
-            />
-          </div>
-          <AddTransactionForm
-            addTransaction={addTransaction}
-            handleModal={handleModal}
-          />
-        </div>
-      </div>
-    );
-  };
   return (
     <div className="app-wrapper">
       <div className="table-container">
-        {showModal && renderModal()}
+        {showModal && (
+          <Modal addTransaction={addTransaction} handleModal={handleModal} />
+        )}
         <div className="table-toolbar">
           <h1 className="page-title">تراکنش‌ها</h1>
           <button
@@ -53,22 +34,19 @@ const TransactionTable = ({ transactionsList, addTransaction }) => {
             </p>
           </div>
         ) : (
-          <table className="transaction-table" dir="rtl" lang="fa">
-            <thead className="table-head">
-              <tr className="table-header-row">
-                <th className="table-header">تاریخ</th>
-                <th className="table-header">درآمد (تومان)</th>
-                <th className="table-header">هزینه (تومان)</th>
-                <th className="table-header">شرح</th>
-              </tr>
-            </thead>
-            <tbody className="table-body">
+          <div className="transaction-table" dir="rtl" lang="fa">
+            <div className="table-head">
+              <div className="table-header">تاریخ</div>
+              <div className="table-header">درآمد (تومان)</div>
+              <div className="table-header">هزینه (تومان)</div>
+              <div className="table-header">شرح</div>
+              <div className="table-header"></div>
+            </div>
+            <div className="table-body">
               {transactionsList.map((item) => (
-                <tr key={item.id} className="table-row">
-                  <td className="table-cell table-date common-cell">
-                    {item.date}
-                  </td>
-                  <td className="income table-cell">
+                <div key={item.id} className="table-row">
+                  <div className="table-cell table-date">{item.date}</div>
+                  <div className="income table-cell">
                     {item.type === 'income' ? (
                       <>
                         {item.amount}+
@@ -77,8 +55,8 @@ const TransactionTable = ({ transactionsList, addTransaction }) => {
                     ) : (
                       ''
                     )}
-                  </td>
-                  <td className="expense table-cell common-cell">
+                  </div>
+                  <div className="expense table-cell ">
                     {item.type === 'expense' ? (
                       <>
                         {item.amount}-
@@ -87,23 +65,22 @@ const TransactionTable = ({ transactionsList, addTransaction }) => {
                     ) : (
                       ''
                     )}
-                  </td>
-                  <td className="description-cell common-cell">
-                    {item.description}
-                  </td>
-                  <td className="delete-icon-row">
+                  </div>
+                  <div className="description-cell ">{item.description}</div>
+                  <div className="delete-icon-row">
                     <div className="delete-icon-box">
                       <img
                         src="./imgs/Delete.png"
                         alt="آیکون حذف کردن"
                         className="delete-icon"
+                        onClick={() => handleDelete(item.id)}
                       />
                     </div>
-                  </td>
-                </tr>
+                  </div>
+                </div>
               ))}
-            </tbody>
-          </table>
+            </div>
+          </div>
         )}
       </div>
     </div>

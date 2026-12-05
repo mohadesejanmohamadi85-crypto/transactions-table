@@ -1,14 +1,71 @@
 import { useState } from 'react';
+import './AddTransactionForm.css';
 const AddTransactionForm = ({ addTransaction, handleModal }) => {
   const [date, setDate] = useState('');
+  const [dateError, setDateError] = useState('');
   const [amount, setAmount] = useState('');
+  const [amountError, setAmountError] = useState('');
   const [type, setType] = useState('');
+  const [typeError, setTypeError] = useState('');
   const [description, setDescription] = useState('');
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const validateType = () => {
+    if (!type) {
+      setTypeError('لطفاً نوع تراکنش را انتخاب کنید');
+      return false;
+    }
+    setTypeError('');
+    return true;
+  };
+  const validateAmount = () => {
+    if (!amount) {
+      setAmountError('لطفاً مبلغ را وارد کنید');
+      return false;
+    }
+    if (Number(amount) <= 0 || !Number.isInteger(Number(amount))) {
+      setAmountError('مبلغ باید عدد صحیح و بزرگ‌تر از صفر باشد');
+      return false;
+    }
+    setAmountError('');
+    return true;
+  };
+  const validateDate = () => {
+    if (!date) {
+      setDateError('تاریخ را وارد کنید');
+      return false;
+    }
+    const parts = date.split('/');
+    if (
+      parts.length !== 3 ||
+      !/^[0-9]{4}\/[0-9]{1,2}\/[0-9]{1,2}$/.test(date)
+    ) {
+      setDateError('فرمت تاریخ صحیح نیست');
+      return false;
+    }
+    const month = Number(parts[1]);
+    const day = Number(parts[2]);
+    if (month < 1 || month > 12) {
+      setDateError('ماه باید بین 1 تا 12 باشد');
+      return false;
+    }
+    if (day < 1 || day > 31) {
+      setDateError('روز باید بین 1 تا 31 باشد');
+      return false;
+    }
+    setDateError('');
+    return true;
+  };
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const isValid = validateDate();
+    const isAmountValid = validateAmount();
+    const isTypeValid = validateType();
+    if (!isValid || !isAmountValid || !isTypeValid) {
+      return;
+    }
     const newTransaction = {
+      id: crypto.randomUUID(),
       date,
-      amount,
+      amount: Number(amount),
       type,
       description,
     };
@@ -16,9 +73,9 @@ const AddTransactionForm = ({ addTransaction, handleModal }) => {
     handleModal(false);
   };
   return (
-    <form className="transaction-form" onSubmit={handleSubmit}>
+    <form className="transaction-form" onSubmit={handleSubmit} noValidate>
       <div className="form-group">
-        <label className="form-label" for="transaction-data">
+        <label className="form-label" htmlFor="transaction-data">
           تاریخ
         </label>
         <input
@@ -27,7 +84,13 @@ const AddTransactionForm = ({ addTransaction, handleModal }) => {
           name="date"
           id="transaction-data"
           value={date}
-          onChange={(event) => setDate(event.target.value)}
+          required
+          pattern="[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}"
+          placeholder="1405/09/10"
+          onChange={(event) => {
+            setDate(event.target.value);
+            setDateError('');
+          }}
         />
         <img
           src="/imgs/Calendar.png"
@@ -35,8 +98,9 @@ const AddTransactionForm = ({ addTransaction, handleModal }) => {
           className="transaction-icon"
         />
       </div>
+      <div className="date-error">{dateError}</div>
       <div className="form-group">
-        <label className="form-label" for="transaction-amount">
+        <label className="form-label" htmlFor="transaction-amount">
           مبلغ (تومان)
         </label>
         <input
@@ -45,20 +109,31 @@ const AddTransactionForm = ({ addTransaction, handleModal }) => {
           id="transaction-amount"
           name="amount"
           value={amount}
-          onChange={(event) => setAmount(event.target.value)}
+          required
+          min="1"
+          step="1"
+          onChange={(event) => {
+            setAmount(event.target.value);
+            setAmountError('');
+          }}
         />
       </div>
+      <div className="date-error">{amountError}</div>
       <div className="transaction-type">
         <label className="form-label">نوع تراکنش</label>
         <div className="radio-options">
-          <div className="radio-option  income-choice">
+          <div className="radio-option income-choice">
             <input
               className="radio-input"
               type="radio"
               name="type"
               value="income"
+              required
               checked={type === 'income'}
-              onChange={(event) => setType(event.target.value)}
+              onChange={(event) => {
+                setType(event.target.value);
+                setTypeError('');
+              }}
             />
             <label className="form-label">درآمد</label>
           </div>
@@ -69,23 +144,28 @@ const AddTransactionForm = ({ addTransaction, handleModal }) => {
               name="type"
               value="expense"
               checked={type === 'expense'}
-              onChange={(event) => setType(event.target.value)}
+              onChange={(event) => {
+                setType(event.target.value);
+                setTypeError('');
+              }}
             />
             <label className="form-label">هزینه</label>
           </div>
         </div>
       </div>
+      <div className="date-error">{typeError}</div>
       <div className="form-group">
-        <label className="form-label" for="transaction-description">
+        <label className="form-label" htmlFor="transaction-description">
           شرح
         </label>
         <input
-          className="form-input "
+          className="form-input"
           type="text"
           id="transaction-description"
           name="description"
           value={description}
-          onChange={(e) => setDescription(e.target.value)}
+          required
+          onChange={(event) => setDescription(event.target.value)}
         />
       </div>
       <div className="form-actions">
