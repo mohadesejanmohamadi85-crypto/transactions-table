@@ -1,8 +1,16 @@
-import { useState } from 'react';
-import { transactions } from './data/transactions';
+import { useState, useEffect } from 'react';
 import TransactionTable from './components/TransactionTable';
 const App = () => {
-  const [transactionsList, setTransactions] = useState(transactions);
+  const [transactionsList, setTransactions] = useState(() => {
+    const saved = localStorage.getItem('expenseTrackerData');
+    return saved ? JSON.parse(saved) : [];
+  });
+  useEffect(() => {
+    localStorage.setItem(
+      'expenseTrackerData',
+      JSON.stringify(transactionsList)
+    );
+  }, [transactionsList]);
   const handleAddTransaction = (newTransaction) => {
     setTransactions((prevTransactions) => [
       ...prevTransactions,
@@ -10,10 +18,10 @@ const App = () => {
     ]);
   };
   const handleDelete = (id) => {
-  setTransactions((transactions) =>
-    transactions.filter((item) => item.id !== id)
-  );
-};
+    setTransactions((prevTransactions) =>
+      prevTransactions.filter((item) => item.id !== id)
+    );
+  };
   return (
     <TransactionTable
       transactionsList={transactionsList}
