@@ -68,7 +68,7 @@ const TransactionTable = ({
                   </div>
                   <div className="description-cell ">{item.description}</div>
                   <div className="delete-icon-row">
-                    <div className="delete-icon-box">
+                    <div>
                       <img
                         src="./imgs/Delete.png"
                         alt="آیکون حذف کردن"

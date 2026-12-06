@@ -33,6 +33,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-top: 20px;
 }
 .page-title {
   font-family: 'vazirmatn', sans-serif;
@@ -107,6 +108,7 @@ body {
   word-break: break-all;
   display: flex;
   justify-content: start;
+  margin-top: 10px;
 }
 .transaction-table {
   font-family: 'vazirmatn', sans-serif;
@@ -183,24 +185,27 @@ body {
   .transaction-table {
     padding: 30px 30px 30px 0;
   }
-  .table-head{
-    width: 92%;
-   gap: 70px;
+  .table-head {
+    gap: 70px;
   }
-  .table-row{
-    justify-content: space-around;
+  .table-row {
+    justify-content: space-between;
   }
-  .table-toolbar{
+  .table-toolbar {
     padding: 0 30px;
+  }
+  .description-cell {
+    max-width: 200px;
   }
 }
 /*موبایل*/
-@media (max-width: 767px) {
+@media (max-width: 768px) {
   .mobile-only-unit {
     display: flex;
   }
-  .add-transaction-btn{
-    padding: 15px 15px;
+  .add-transaction-btn {
+    padding: 10px 15px;
+    border-radius: 8px;
   }
   .table-container {
     width: 100%;
@@ -208,13 +213,14 @@ body {
     flex-direction: column;
     align-items: center;
     margin: 20px;
-    padding: 20px;
+    padding: 15px 22px;
   }
   .page-title {
     padding-bottom: 20px;
   }
   .app-wrapper {
     height: 100%;
+    margin-top: 0;
   }
   .table-head {
     display: none;
@@ -230,8 +236,8 @@ body {
     box-sizing: border-box;
     position: relative;
     grid-template-areas:
-    'table-date amount'
-    ' description  delete';
+      'table-date amount'
+      ' description  delete';
   }
   .table-date {
     grid-area: table-date;
@@ -270,7 +276,8 @@ body {
     margin-right: auto;
   }
   .table-toolbar {
-    width: 90%;
+    width: 100%;
+    padding: 0 0 10px 0;
   }
   .delete-icon-row {
     width: auto;
@@ -281,9 +288,5 @@ body {
   }
   .page-title {
     margin-bottom: 0;
-  }
-  .table-toolbar {
-    width: 100%;
-    padding: 10px 0;
   }
 }

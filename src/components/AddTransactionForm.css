@@ -25,10 +25,10 @@
 .transaction-icon {
   position: absolute;
   top: 10px;
-  left: 15px;
+  left: 13px;
   font-size: 5px;
 }
-.date-error{
+.date-error {
   color: red;
   font-size: 11px;
   width: 38%;
@@ -55,6 +55,7 @@
   justify-content: end;
   gap: 10px;
   margin-top: 20px;
+  margin-bottom: 5px;
 }
 .cancel-button {
   padding: 5px 15px;
@@ -74,8 +75,20 @@
   color: rgba(255, 255, 255, 1);
   border-radius: 8px;
 }
-@media(max-width:767px){
-    .form-input {
+.modal-form-input {
+  padding-left: 40px;
+  box-sizing: border-box;
+}
+.amount-input {
+  box-sizing: border-box;
+  padding-left: 10px;
+}
+.des-input {
+  box-sizing: border-box;
+  padding-right: 10px;
+}
+@media (max-width: 768px) {
+  .form-input {
     width: 70%;
   }
   .form-label {
@@ -89,9 +102,9 @@
     padding: 0 15px 0 20px;
     gap: 13px;
   }
-  .date-error{
+  .date-error {
     width: 42%;
-   transform: translateY(0);
+    transform: translateY(0);
   }
   .radio-options {
     width: 72%;
@@ -100,10 +113,10 @@
     width: 50%;
     height: 40px;
   }
-   .form-input {
+  .form-input {
     width: 70%;
   }
   .form-label {
     font-size: 14px;
-  } 
+  }
 }

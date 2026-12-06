@@ -86,11 +86,11 @@ const AddTransactionForm = ({ addTransaction, handleModal }) => {
           value={date}
           required
           pattern="[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}"
-          placeholder="1405/09/10"
           onChange={(event) => {
             setDate(event.target.value);
             setDateError('');
           }}
+          dir="ltr"
         />
         <img
           src="/imgs/Calendar.png"
@@ -116,13 +116,19 @@ const AddTransactionForm = ({ addTransaction, handleModal }) => {
             setAmount(event.target.value);
             setAmountError('');
           }}
+          dir="ltr"
+          onKeyDown={(event) => {
+            if (event.key === 'e' || event.key === 'E') {
+              event.preventDefault();
+            }
+          }}
         />
       </div>
       <div className="date-error">{amountError}</div>
       <div className="transaction-type">
         <label className="form-label">نوع تراکنش</label>
         <div className="radio-options">
-          <div className="radio-option income-choice">
+          <div>
             <input
               className="radio-input"
               type="radio"
@@ -137,9 +143,8 @@ const AddTransactionForm = ({ addTransaction, handleModal }) => {
             />
             <label className="form-label">درآمد</label>
           </div>
-          <div className="radio-option amount-choice">
+          <div className=" amount-choice">
             <input
-              className="radio-input"
               type="radio"
               name="type"
               value="expense"
@@ -159,7 +164,7 @@ const AddTransactionForm = ({ addTransaction, handleModal }) => {
           شرح
         </label>
         <input
-          className="form-input"
+          className="form-input des-input"
           type="text"
           id="transaction-description"
           name="description"
