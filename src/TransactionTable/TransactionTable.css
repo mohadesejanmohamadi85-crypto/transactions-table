@@ -27,6 +27,7 @@ body {
   direction: rtl;
   box-sizing: border-box;
   height: auto;
+  width: 100%;
 }
 .app-wrapper {
   width: 100%;

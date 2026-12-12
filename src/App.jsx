@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import Header from './header/Header'
 import TransactionTable from './TransactionTable/TransactionTable';
 import { isValidTransaction } from './utils/validation';
 const App = () => {
@@ -22,6 +23,8 @@ const App = () => {
   const handleDelete = (id) => {
     setTransactions((prevTransactions) => prevTransactions.filter((item) => item.id !== id));
   };
-  return <TransactionTable transactionsList={transactionsList} addTransaction={handleAddTransaction} handleDelete={handleDelete} />;
+  return (<> <Header />
+  <TransactionTable transactionsList={transactionsList} addTransaction={handleAddTransaction} handleDelete={handleDelete} /> 
+ </>);
 };
 export default App;
