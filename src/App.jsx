@@ -1,8 +1,8 @@
-import { useState, useEffect } from 'react'
+/*import { useState, useEffect } from 'react'
 import TransactionTable from './TransactionTable/TransactionTable';
-import { isValidTransaction } from './utils/validation';
-const App = () => {
-  const [transactionsList, setTransactions] = useState(() => {
+import { isValidTransaction } from './utils/validation';*/
+  const App=()=>{
+  /*const [transactionsList, setTransactions] = useState(() => {
     try {
       const saved = localStorage.getItem('expenseTrackerData');
       if (!saved) return [];
@@ -21,9 +21,9 @@ const App = () => {
   };
   const handleDelete = (id) => {
     setTransactions((prevTransactions) => prevTransactions.filter((item) => item.id !== id));
-  };
+  };*/
   return(
-  <TransactionTable transactionsList={transactionsList} addTransaction={handleAddTransaction} handleDelete={handleDelete} /> 
+  /*<TransactionTable transactionsList={transactionsList} addTransaction={handleAddTransaction} handleDelete={handleDelete} /> */
  );
 };
 export default App;
