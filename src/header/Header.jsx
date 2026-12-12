@@ -1,3 +1,4 @@
+import {Link} from 'react-router-dom'
 const Header = () => {
   return (
     <header className="header">
@@ -9,8 +10,8 @@ const Header = () => {
           </li>
           <li>
             <div className="header-menu">
-              <span className="nav-link">داشبورد</span>
-              <span className="nav-link">لیست هزینه‌ها</span>
+              <Link to=""   className="nav-link">داشبورد</Link>
+              <Link  to=""    className="nav-link">لیست هزینه‌ها</Link>
             </div>
           </li>
         </ul>
