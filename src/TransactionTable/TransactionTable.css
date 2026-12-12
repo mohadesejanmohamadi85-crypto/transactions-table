@@ -33,11 +33,12 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-top: 20px;
 }
 .page-title {
   font-family: 'vazirmatn', sans-serif;
   font-weight: 700;
-  font-size: 20px;
+  font-size: 1.25rem;
   color: rgba(36, 45, 53, 1);
   margin-bottom: 20px;
 }
@@ -52,73 +53,62 @@ body {
   display: none;
 }
 .table-header {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 500;
   color: rgba(107, 117, 128, 1);
   padding-bottom: 15px;
-  padding-left: 35px;
 }
 .table-head {
   width: 100%;
-  display: flex;
-  margin: auto;
-  gap: 50px;
   position: relative;
+  display: grid;
+  grid-template-columns: 100px 230px 120px 180px 50px;
+  margin: auto;
 }
 .table-head::after {
   content: '';
   border-bottom: 1px solid rgba(160, 204, 248, 1);
   position: absolute;
-  width: 93%;
-  bottom: 0px;
-  padding-left: 20px;
-  transform: translateX(12px);
+  width: 95%;
+  bottom: 0;
+  left: 20px;
 }
 .table-cell {
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 500;
   color: rgba(36, 45, 53, 1);
 }
 .income {
   color: rgba(62, 189, 147, 1);
-  max-width: 128px;
-  flex: 1;
-  word-break: break-all;
   overflow-wrap: break-word;
-  display: flex;
-  justify-content: start;
+  margin-top: 10px;
+  word-break: break-all;
 }
 .expense {
   color: rgba(239, 78, 78, 1);
-  max-width: 128px;
-  flex: 1;
-  word-break: break-all;
   overflow-wrap: break-word;
-  display: flex;
-  justify-content: start;
+  margin-top: 10px;
+  word-break: break-all;
 }
 .description-cell {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 400;
   color: rgba(36, 45, 53, 1);
-  max-width: 160px;
   overflow-wrap: break-word;
-  flex: 1;
+  margin-top: 10px;
   word-break: break-all;
-  display: flex;
-  justify-content: start;
 }
 .transaction-table {
   font-family: 'vazirmatn', sans-serif;
   width: 100%;
-  padding: 30px;
+  padding: 30px 0 30px 0;
   height: auto;
 }
 .table-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 128px 140px 170px 200px 50px;
+  margin: auto;
+  gap: 10px;
 }
 .add-transaction-btn {
   font-family: 'vazirmatnFD', sans-serif;
@@ -126,7 +116,7 @@ body {
   background-color: rgba(14, 51, 243, 1);
   border-radius: 10px;
   border: none;
-  font-size: 20px;
+  font-size: 1.25rem;
   outline: none;
   color: rgba(255, 255, 255, 1);
   display: flex;
@@ -141,8 +131,8 @@ body {
   margin-top: 14px;
 }
 .delete-icon {
-  padding-top: 15px;
-  padding-right: 30px;
+  padding-top: 10px;
+  padding-right: 35px;
 }
 .empty-transactions {
   display: flex;
@@ -151,7 +141,7 @@ body {
   height: 800px;
 }
 .empty-transactions-text {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 400;
   color: rgba(107, 117, 128, 1);
   display: flex;
@@ -162,13 +152,12 @@ body {
   margin-bottom: 60px;
 }
 .table-date {
-  max-width: 100px;
   overflow-wrap: break-word;
-  max-width: 128px;
+  margin-top: 10px;
+  word-break: break-all;
 }
 .table-body {
   margin: auto;
-  padding-left: 50px;
 } /*تبلت*/
 @media (max-width: 1023px) {
   .table-container {
@@ -178,29 +167,30 @@ body {
   .table-header,
   .table-cell,
   .description-cell {
-    font-size: 17px;
+    font-size: 1.0625rem;
   }
-  .transaction-table {
-    padding: 30px 30px 30px 0;
+  .table-head {
+    grid-template-columns: 0.3fr 0.55fr 0.55fr 0.7fr 100px;
   }
-  .table-head{
-    width: 92%;
-   gap: 70px;
+  .table-row {
+    grid-template-columns: 0.5fr 0.4fr 0.8fr 0.8fr 100px;
   }
-  .table-row{
-    justify-content: space-around;
-  }
-  .table-toolbar{
+  .table-toolbar {
     padding: 0 30px;
+  }
+  .table-head::after {
+    width: 97%;
+    left: 15px;
   }
 }
 /*موبایل*/
-@media (max-width: 767px) {
+@media (max-width: 768px) {
   .mobile-only-unit {
     display: flex;
   }
-  .add-transaction-btn{
-    padding: 15px 15px;
+  .add-transaction-btn {
+    padding: 10px 15px;
+    border-radius: 8px;
   }
   .table-container {
     width: 100%;
@@ -208,13 +198,14 @@ body {
     flex-direction: column;
     align-items: center;
     margin: 20px;
-    padding: 20px;
+    padding: 15px 22px;
   }
   .page-title {
     padding-bottom: 20px;
   }
   .app-wrapper {
     height: 100%;
+    margin-top: 0;
   }
   .table-head {
     display: none;
@@ -230,13 +221,14 @@ body {
     box-sizing: border-box;
     position: relative;
     grid-template-areas:
-    'table-date amount'
-    ' description  delete';
+      'table-date amount'
+      ' description  delete';
   }
   .table-date {
     grid-area: table-date;
     min-width: 0;
     margin-left: auto;
+    max-width: 128px;
   }
   .transaction-table {
     border-spacing: 0;
@@ -253,13 +245,16 @@ body {
   }
   .description-cell,
   .table-cell {
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 500;
   }
   .description-cell {
     grid-area: description;
     order: 1;
     margin-top: 5px;
+    max-width: 160px;
+    display: flex;
+    justify-content: start;
   }
   .income,
   .expense {
@@ -268,9 +263,13 @@ body {
     padding-left: 0;
     margin-left: 0;
     margin-right: auto;
+    flex: 1;
+    max-width: 128px;
+    display: flex;
   }
   .table-toolbar {
-    width: 90%;
+    width: 100%;
+    padding: 0 0 10px 0;
   }
   .delete-icon-row {
     width: auto;
@@ -281,9 +280,5 @@ body {
   }
   .page-title {
     margin-bottom: 0;
-  }
-  .table-toolbar {
-    width: 100%;
-    padding: 10px 0;
   }
 }

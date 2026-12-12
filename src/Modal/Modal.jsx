@@ -1,5 +1,5 @@
 import './Modal.css';
-import AddTransactionForm from './AddTransactionForm';
+import AddTransactionForm from '../AddTransactionForm/AddTransactionForm';
 const Modal = ({ addTransaction, handleModal }) => {
   return (
     <div className="modal-overlay">
@@ -7,17 +7,9 @@ const Modal = ({ addTransaction, handleModal }) => {
         <div className="close-icon">
           <img src="./imgs/Line 1.png" alt="آیکون خط" className="line-icon" />
           <h2 className="form-title">افزودن تراکنش</h2>
-          <img
-            src="./imgs/Vector.png"
-            alt="آیکون ضربدر"
-            className="close-icon-modal"
-            onClick={() => handleModal(false)}
-          />
+          <img src="./imgs/Vector.png" alt="آیکون ضربدر" className="close-icon-modal" onClick={() => handleModal(false)} />
         </div>
-        <AddTransactionForm
-          addTransaction={addTransaction}
-          handleModal={handleModal}
-        />
+        <AddTransactionForm addTransaction={addTransaction} handleModal={handleModal} />
       </div>
     </div>
   );
