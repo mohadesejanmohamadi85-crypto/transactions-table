@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import './AddTransactionForm.css';
+import { validateType, validateAmount, validateDate, validateDescription } from '../utils/formValidation';
 const AddTransactionForm = ({ addTransaction, handleModal }) => {
   const [date, setDate] = useState('');
   const [dateError, setDateError] = useState('');
@@ -8,64 +9,20 @@ const AddTransactionForm = ({ addTransaction, handleModal }) => {
   const [type, setType] = useState('');
   const [typeError, setTypeError] = useState('');
   const [description, setDescription] = useState('');
-  const validateType = () => {
-    if (!type) {
-      setTypeError('لطفاً نوع تراکنش را انتخاب کنید');
-      return false;
-    }
-    setTypeError('');
-    return true;
-  };
-  const validateAmount = () => {
-    if (!amount) {
-      setAmountError('لطفاً مبلغ را وارد کنید');
-      return false;
-    }
-    if (Number(amount) <= 0 || !Number.isInteger(Number(amount))) {
-      setAmountError('مبلغ باید عدد صحیح و بزرگ‌تر از صفر باشد');
-      return false;
-    }
-    setAmountError('');
-    return true;
-  };
-  const validateDate = () => {
-    if (!date) {
-      setDateError('تاریخ را وارد کنید');
-      return false;
-    }
-    const parts = date.split('/');
-    if (
-      parts.length !== 3 ||
-      !/^[0-9]{4}\/[0-9]{1,2}\/[0-9]{1,2}$/.test(date)
-    ) {
-      setDateError('فرمت تاریخ صحیح نیست');
-      return false;
-    }
-    const month = Number(parts[1]);
-    const day = Number(parts[2]);
-    if (month < 1 || month > 12) {
-      setDateError('ماه باید بین 1 تا 12 باشد');
-      return false;
-    }
-    if (day < 1 || day > 31) {
-      setDateError('روز باید بین 1 تا 31 باشد');
-      return false;
-    }
-    setDateError('');
-    return true;
-  };
+  const [descriptionError, setDescriptionError] = useState('');
   const handleSubmit = (event) => {
     event.preventDefault();
-    const isValid = validateDate();
-    const isAmountValid = validateAmount();
-    const isTypeValid = validateType();
-    if (!isValid || !isAmountValid || !isTypeValid) {
+    const isTypeValid = validateType(type, setTypeError);
+    const isAmountValid = validateAmount(amount, setAmountError);
+    const isDateValid = validateDate(date, setDateError);
+    const isDescriptionValid = validateDescription(description, setDescriptionError);
+    if (!isDateValid || !isAmountValid || !isTypeValid || !isDescriptionValid) {
       return;
     }
     const newTransaction = {
       id: crypto.randomUUID(),
       date,
-      amount: Number(amount),
+      amount,
       type,
       description,
     };
@@ -92,11 +49,7 @@ const AddTransactionForm = ({ addTransaction, handleModal }) => {
           }}
           dir="ltr"
         />
-        <img
-          src="/imgs/Calendar.png"
-          alt="آیکون تقویم"
-          className="transaction-icon"
-        />
+        <img src="/imgs/Calendar.png" alt="آیکون تقویم" className="transaction-icon" />
       </div>
       <div className="date-error">{dateError}</div>
       <div className="form-group">
@@ -129,32 +82,37 @@ const AddTransactionForm = ({ addTransaction, handleModal }) => {
         <label className="form-label">نوع تراکنش</label>
         <div className="radio-options">
           <div>
-            <input
-              className="radio-input"
-              type="radio"
-              name="type"
-              value="income"
-              required
-              checked={type === 'income'}
-              onChange={(event) => {
-                setType(event.target.value);
-                setTypeError('');
-              }}
-            />
-            <label className="form-label">درآمد</label>
+            <label className="form-label">
+              <input
+                className="radio-input radio"
+                type="radio"
+                name="type"
+                value="income"
+                required
+                checked={type === 'income'}
+                onChange={(event) => {
+                  setType(event.target.value);
+                  setTypeError('');
+                }}
+              />
+              درآمد
+            </label>
           </div>
           <div className=" amount-choice">
-            <input
-              type="radio"
-              name="type"
-              value="expense"
-              checked={type === 'expense'}
-              onChange={(event) => {
-                setType(event.target.value);
-                setTypeError('');
-              }}
-            />
-            <label className="form-label">هزینه</label>
+            <label className="form-label">
+              <input
+                className='radio'
+                type="radio"
+                name="type"
+                value="expense"
+                checked={type === 'expense'}
+                onChange={(event) => {
+                  setType(event.target.value);
+                  setTypeError('');
+                }}
+              />
+              هزینه
+            </label>
           </div>
         </div>
       </div>
@@ -163,22 +121,11 @@ const AddTransactionForm = ({ addTransaction, handleModal }) => {
         <label className="form-label" htmlFor="transaction-description">
           شرح
         </label>
-        <input
-          className="form-input des-input"
-          type="text"
-          id="transaction-description"
-          name="description"
-          value={description}
-          required
-          onChange={(event) => setDescription(event.target.value)}
-        />
+        <input className="form-input des-input" type="text" id="transaction-description" name="description" value={description} required onChange={(event) => {setDescription(event.target.value); setDescriptionError('');}} />
       </div>
+      <div className="date-error">{descriptionError}</div>
       <div className="form-actions">
-        <button
-          type="button"
-          className="cancel-button modal-button"
-          onClick={() => handleModal(false)}
-        >
+        <button type="button" className="cancel-button modal-button" onClick={() => handleModal(false)}>
           انصراف
         </button>
         <button type="submit" className="submit-button modal-button">

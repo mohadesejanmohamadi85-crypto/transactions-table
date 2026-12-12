@@ -38,7 +38,7 @@ body {
 .page-title {
   font-family: 'vazirmatn', sans-serif;
   font-weight: 700;
-  font-size: 20px;
+  font-size: 1.25rem;
   color: rgba(36, 45, 53, 1);
   margin-bottom: 20px;
 }
@@ -53,74 +53,62 @@ body {
   display: none;
 }
 .table-header {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 500;
   color: rgba(107, 117, 128, 1);
   padding-bottom: 15px;
-  padding-left: 35px;
 }
 .table-head {
   width: 100%;
-  display: flex;
-  margin: auto;
-  gap: 50px;
   position: relative;
+  display: grid;
+  grid-template-columns: 100px 230px 120px 180px 50px;
+  margin: auto;
 }
 .table-head::after {
   content: '';
   border-bottom: 1px solid rgba(160, 204, 248, 1);
   position: absolute;
-  width: 93%;
-  bottom: 0px;
-  padding-left: 20px;
-  transform: translateX(12px);
+  width: 95%;
+  bottom: 0;
+  left: 20px;
 }
 .table-cell {
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 500;
   color: rgba(36, 45, 53, 1);
 }
 .income {
   color: rgba(62, 189, 147, 1);
-  max-width: 128px;
-  flex: 1;
-  word-break: break-all;
   overflow-wrap: break-word;
-  display: flex;
-  justify-content: start;
+  margin-top: 10px;
+  word-break: break-all;
 }
 .expense {
   color: rgba(239, 78, 78, 1);
-  max-width: 128px;
-  flex: 1;
-  word-break: break-all;
   overflow-wrap: break-word;
-  display: flex;
-  justify-content: start;
+  margin-top: 10px;
+  word-break: break-all;
 }
 .description-cell {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 400;
   color: rgba(36, 45, 53, 1);
-  max-width: 160px;
   overflow-wrap: break-word;
-  flex: 1;
-  word-break: break-all;
-  display: flex;
-  justify-content: start;
   margin-top: 10px;
+  word-break: break-all;
 }
 .transaction-table {
   font-family: 'vazirmatn', sans-serif;
   width: 100%;
-  padding: 30px;
+  padding: 30px 0 30px 0;
   height: auto;
 }
 .table-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 128px 140px 170px 200px 50px;
+  margin: auto;
+  gap: 10px;
 }
 .add-transaction-btn {
   font-family: 'vazirmatnFD', sans-serif;
@@ -128,7 +116,7 @@ body {
   background-color: rgba(14, 51, 243, 1);
   border-radius: 10px;
   border: none;
-  font-size: 20px;
+  font-size: 1.25rem;
   outline: none;
   color: rgba(255, 255, 255, 1);
   display: flex;
@@ -143,8 +131,8 @@ body {
   margin-top: 14px;
 }
 .delete-icon {
-  padding-top: 15px;
-  padding-right: 30px;
+  padding-top: 10px;
+  padding-right: 35px;
 }
 .empty-transactions {
   display: flex;
@@ -153,7 +141,7 @@ body {
   height: 800px;
 }
 .empty-transactions-text {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 400;
   color: rgba(107, 117, 128, 1);
   display: flex;
@@ -164,13 +152,12 @@ body {
   margin-bottom: 60px;
 }
 .table-date {
-  max-width: 100px;
   overflow-wrap: break-word;
-  max-width: 128px;
+  margin-top: 10px;
+  word-break: break-all;
 }
 .table-body {
   margin: auto;
-  padding-left: 50px;
 } /*تبلت*/
 @media (max-width: 1023px) {
   .table-container {
@@ -180,22 +167,20 @@ body {
   .table-header,
   .table-cell,
   .description-cell {
-    font-size: 17px;
-  }
-  .transaction-table {
-    padding: 30px 30px 30px 0;
+    font-size: 1.0625rem;
   }
   .table-head {
-    gap: 70px;
+    grid-template-columns: 0.3fr 0.55fr 0.55fr 0.7fr 100px;
   }
   .table-row {
-    justify-content: space-between;
+    grid-template-columns: 0.5fr 0.4fr 0.8fr 0.8fr 100px;
   }
   .table-toolbar {
     padding: 0 30px;
   }
-  .description-cell {
-    max-width: 200px;
+  .table-head::after {
+    width: 97%;
+    left: 15px;
   }
 }
 /*موبایل*/
@@ -243,6 +228,7 @@ body {
     grid-area: table-date;
     min-width: 0;
     margin-left: auto;
+    max-width: 128px;
   }
   .transaction-table {
     border-spacing: 0;
@@ -259,13 +245,16 @@ body {
   }
   .description-cell,
   .table-cell {
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 500;
   }
   .description-cell {
     grid-area: description;
     order: 1;
     margin-top: 5px;
+    max-width: 160px;
+    display: flex;
+    justify-content: start;
   }
   .income,
   .expense {
@@ -274,6 +263,9 @@ body {
     padding-left: 0;
     margin-left: 0;
     margin-right: auto;
+    flex: 1;
+    max-width: 128px;
+    display: flex;
   }
   .table-toolbar {
     width: 100%;
