@@ -34,7 +34,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 20px;
+  margin-top: 20px
 }
 .page-title {
   font-family: 'vazirmatn', sans-serif;
@@ -48,7 +48,7 @@ body {
   max-width: 768px;
   background-color: rgba(255, 255, 255, 1);
   border-radius: 16px;
-  margin: 50px 0;
+ margin: 20px 0;
 }
 .mobile-only-unit {
   display: none;

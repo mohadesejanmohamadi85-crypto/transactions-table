@@ -1,10 +1,21 @@
-const notFound=()=>{
-    return(
+import './NotFound.css';
+const NotFound = () => {
+  return (
+    <div className="not-found-page">
+      <div className="not-found-card">
         <div>
-            <div><img src="./imgs/cat.png" alt="گربه"/></div>
-            <div><img  src="./imgs/404.png"  alt="404"/></div>
-            <div></div>
+          <img src="./imgs/cat.png" alt="گربه" className="cat-image" />
         </div>
-    )
-}
-export default notFound;
+        <div>
+          <img src="./imgs/404.png" alt="404" className="error-code-image" />
+        </div>
+        <div className="error-illustration">
+          <img src="./imgs/Error.png" alt="خطا" className="error-image" />
+          <img src="./imgs/ball.png" alt="توپ" className="ball-image" />
+        </div>
+        <p className="not-found-message">صفحه مورد نظر پیدا نشد!</p>
+      </div>
+    </div>
+  );
+};
+export default NotFound;

@@ -9,9 +9,9 @@
 }
 .header-list {
   display: flex;
-  list-style: none;
   align-items: center;
   gap: 30px;
+  list-style: none;
 }
 .brand {
   display: flex;
@@ -23,6 +23,7 @@
   color: rgba(0, 0, 0, 1);
   font-size: 14px;
   font-weight: 400;
+  text-decoration: none;
 }
 .header-nav {
   padding: 20px 40px 20px 0;
@@ -32,9 +33,13 @@
   align-items: center;
   gap: 30px;
 }
+.nav-link.active{
+    color: rgba(255, 255, 255, 1);
+    background-color: rgba(14, 51, 243, 1);
+}
 @media (max-width: 768px) {
   .header-nav {
-    padding: 0 20px;
+    padding: 0 15px;
   }
   .header {
     padding: 20px 0;
