@@ -1,11 +1,7 @@
 import './TransactionTable.css';
-import Modal from './Modal';
+import Modal from '../Modal/Modal';
 import { useState } from 'react';
-const TransactionTable = ({
-  transactionsList,
-  addTransaction,
-  handleDelete,
-}) => {
+const TransactionTable = ({ transactionsList, addTransaction, handleDelete }) => {
   const [showModal, setShowModal] = useState(false);
   const handleModal = (status) => {
     setShowModal(status);
@@ -13,15 +9,10 @@ const TransactionTable = ({
   return (
     <div className="app-wrapper">
       <div className="table-container">
-        {showModal && (
-          <Modal addTransaction={addTransaction} handleModal={handleModal} />
-        )}
+        {showModal && <Modal addTransaction={addTransaction} handleModal={handleModal} />}
         <div className="table-toolbar">
           <h1 className="page-title">تراکنش‌ها</h1>
-          <button
-            className="add-transaction-btn"
-            onClick={() => handleModal(true)}
-          >
+          <button className="add-transaction-btn" onClick={() => handleModal(true)}>
             <img src="./imgs/pluss.png" alt="plus" />
             افزودن تراکنش
           </button>
@@ -49,8 +40,7 @@ const TransactionTable = ({
                   <div className="income table-cell">
                     {item.type === 'income' ? (
                       <>
-                        {item.amount}+
-                        <span className="mobile-only-unit">تومان</span>
+                        {item.amount}+<span className="mobile-only-unit">تومان</span>
                       </>
                     ) : (
                       ''
@@ -59,8 +49,7 @@ const TransactionTable = ({
                   <div className="expense table-cell ">
                     {item.type === 'expense' ? (
                       <>
-                        {item.amount}-
-                        <span className="mobile-only-unit">تومان</span>
+                        {item.amount}-<span className="mobile-only-unit">تومان</span>
                       </>
                     ) : (
                       ''
@@ -68,13 +57,8 @@ const TransactionTable = ({
                   </div>
                   <div className="description-cell ">{item.description}</div>
                   <div className="delete-icon-row">
-                    <div className="delete-icon-box">
-                      <img
-                        src="./imgs/Delete.png"
-                        alt="آیکون حذف کردن"
-                        className="delete-icon"
-                        onClick={() => handleDelete(item.id)}
-                      />
+                    <div>
+                      <img src="./imgs/Delete.png" alt="آیکون حذف کردن" className="delete-icon" onClick={() => handleDelete(item.id)} />
                     </div>
                   </div>
                 </div>

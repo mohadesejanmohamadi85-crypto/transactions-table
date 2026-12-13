@@ -1,25 +1,27 @@
-import { useState } from 'react';
-import { transactions } from './data/transactions';
-import TransactionTable from './components/TransactionTable';
+import { useState, useEffect } from 'react';
+import TransactionTable from './TransactionTable/TransactionTable';
+import { isValidTransaction } from './utils/validation';
 const App = () => {
-  const [transactionsList, setTransactions] = useState(transactions);
+  const [transactionsList, setTransactions] = useState(() => {
+    try {
+      const saved = localStorage.getItem('expenseTrackerData');
+      if (!saved) return [];
+      const parsedData = JSON.parse(saved);
+      if (!Array.isArray(parsedData)) return [];
+      return parsedData.filter(isValidTransaction);
+    } catch {
+      return [];
+    }
+  });
+  useEffect(() => {
+    localStorage.setItem('expenseTrackerData', JSON.stringify(transactionsList));
+  }, [transactionsList]);
   const handleAddTransaction = (newTransaction) => {
-    setTransactions((prevTransactions) => [
-      ...prevTransactions,
-      newTransaction,
-    ]);
+    setTransactions((prevTransactions) => [...prevTransactions, newTransaction]);
   };
   const handleDelete = (id) => {
-  setTransactions((transactions) =>
-    transactions.filter((item) => item.id !== id)
-  );
-};
-  return (
-    <TransactionTable
-      transactionsList={transactionsList}
-      addTransaction={handleAddTransaction}
-      handleDelete={handleDelete}
-    />
-  );
+    setTransactions((prevTransactions) => prevTransactions.filter((item) => item.id !== id));
+  };
+  return <TransactionTable transactionsList={transactionsList} addTransaction={handleAddTransaction} handleDelete={handleDelete} />;
 };
 export default App;
