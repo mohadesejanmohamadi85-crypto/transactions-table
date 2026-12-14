@@ -1,3 +1,4 @@
+/*کامبوننت صفحه داشبورد*/
 import './Dashboard.css'
 const Dashboard = () => {
   return (

@@ -30,7 +30,7 @@ const TransactionTable = ({ transactionsList, addTransaction, handleDelete }) =>
               <div className="table-header">تاریخ</div>
               <div className="table-header">درآمد (تومان)</div>
               <div className="table-header">هزینه (تومان)</div>
-              <div className="table-header">شرح</div>
+              <div className="table-header description">شرح</div>
               <div className="table-header"></div>
             </div>
             <div className="table-body">

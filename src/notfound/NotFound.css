@@ -11,7 +11,7 @@
 }
 .not-found-card {
   background-color: rgba(255, 255, 255, 1);
-  width: 32%;
+  width: 440px;
   padding: 20px 0;
   border-radius: 16px;
   background-image: url('../imgs/logo1png.png');
@@ -25,7 +25,7 @@
 .not-found-message {
   font-family: 'vazirmatn', sans-serif;
   font-weight: 600;
-  font-size: 20px;
+  font-size: 1.2rem;
   color: rgba(36, 45, 53, 1);
   transform: translateY(-20px);
 }
@@ -39,11 +39,13 @@
   align-items: end;
   transform: translateY(-45px);
 }
+/*تبلت*/
 @media (max-width: 1023px) {
   .not-found-card {
     width: 90%;
   }
 }
+/*موبایل*/
 @media (max-width: 768px) {
   .not-found-card {
     width: 90%;
