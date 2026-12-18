@@ -125,6 +125,10 @@ body {
   display: flex;
   align-items: center;
   gap: 15px;
+  cursor: pointer;
+}
+.add-transaction-btn:hover{
+  opacity: 0.7;
 }
 .table-toolbar {
   display: flex;

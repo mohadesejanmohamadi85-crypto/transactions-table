@@ -28,6 +28,8 @@
   border: none;
   border: 1px solid rgba(220, 223, 227, 1);
   background-color: rgba(255, 255, 255, 1);
+  cursor: pointer;
+  color: rgba(0, 0, 0, 0.777);
 }
 .transaction-icon {
   position: absolute;
@@ -95,6 +97,10 @@
 }
 .modal-button {
   font-family: 'vazirmatn', sans-serif;
+  cursor: pointer;
+}
+.modal-button:hover{
+  opacity: 0.7;
 }
 .radio{
   appearance: none;
@@ -103,6 +109,7 @@
   height: 16px;
   border-radius: 50%;
   outline: none;
+  cursor: pointer;
 }
 .radio:checked{
   background: radial-gradient(circle, rgba(14, 51, 243, 1) 4px,rgba(255, 255, 255, 1) 4px);
