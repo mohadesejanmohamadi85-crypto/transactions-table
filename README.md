@@ -1,17 +1,54 @@
-# React + Vite
+   💰 پروژه مدیریت تراکنش‌ها
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+یک برنامه تحت وب برای مدیریت درآمدها و هزینه‌های شخصی، توسعه‌یافته با React.
 
-Currently, two official plugins are available:
+✨ امکانات پروژه
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- نمایش داشبورد
+- نمایش فهرست تراکنش‌ها
+- ثبت تراکنش جدید شامل تاریخ، مبلغ، نوع و شرح
+- حذف تراکنش‌ها
+- اعتبارسنجی اطلاعات ورودی
+- مسیریابی بین صفحات بدون بارگذاری مجدد
+- نمایش صفحه خطای 404 برای مسیرهای نامعتبر
 
-## React Compiler
+🛠 تکنولوژی‌های استفاده‌شده
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- JavaScript
+- HTML
+- CSS
+- React Router
+- Vite
 
-## Expanding the ESLint configuration
+📋 پیش‌نیازها
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-/*توضیحات*//*/**/
+- Node.js
+- npm
+- Visual Studio Code
+
+🚀 نصب و اجرای پروژه
+
+ابتدا مخزن پروژه را دریافت کنید:
+
+git clone YOUR_REPOSITORY_URL
+
+وارد پوشه پروژه شوید:
+
+cd YOUR_PROJECT_FOLDER
+
+وابستگی‌ها را نصب کنید:
+
+npm install
+
+پروژه را اجرا کنید:
+
+npm run dev
+
+سپس آدرس محلی نمایش‌داده‌شده در ترمینال را در مرورگر باز کنید.
+
+📁 ساختار کلی پروژه
+
+پروژه شامل صفحات داشبورد، فهرست تراکنش‌ها و صفحه خطای 404 است.
+
+سربرگ و منوی ناوبری در قالب اصلی برنامه قرار دارند و در تمام صفحات نمایش داده می‌شوند.                                           

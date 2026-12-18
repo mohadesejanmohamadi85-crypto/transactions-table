@@ -1,0 +1,62 @@
+* {
+  padding: 0;
+  margin: 0;
+}
+.header {
+  background-color: rgba(255, 255, 255, 1);
+  width: 100%;
+  height: auto;
+}
+.header-list {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  list-style: none;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.nav-link {
+  font-family: 'Vazirmatn', sans-serif;
+  color: rgba(0, 0, 0, 1);
+  font-size: 0.875rem;
+  font-weight: 400;
+  text-decoration: none;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+  cursor: pointer;
+  transition:  all 0.7s ease;
+}
+.header-nav {
+  padding: 0 35px 0 0;
+  height: 64px;
+}
+.header-menu {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.nav-link.active {
+  color: rgba(255, 255, 255, 1);
+  background-color: rgba(14, 51, 243, 1);
+  font-size: 0.8125rem;
+}
+/*موبایل*/
+@media (max-width: 768px) {
+  .header-nav {
+    padding: 0 15px 0 0;
+  }
+  .header-list {
+    justify-content: space-between;
+  }
+  .nav-link {
+    padding: 0 15px;
+  }
+  .header-menu {
+    gap: 0;
+  }
+}

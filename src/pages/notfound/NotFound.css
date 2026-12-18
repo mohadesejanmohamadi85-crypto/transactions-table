@@ -1,0 +1,69 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+.not-found-page {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.not-found-card {
+  background-color: rgba(255, 255, 255, 1);
+  width: 440px;
+  padding: 20px 0;
+  border-radius: 16px;
+  background-image: url('../imgs/logo1png.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.not-found-message {
+  font-family: 'vazirmatn', sans-serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: rgba(36, 45, 53, 1);
+  transform: translateY(-20px);
+}
+.cat-image {
+  transform: translateY(10px);
+}
+.error-illustration {
+  width: 210px;
+  height: 40px;
+  display: flex;
+  align-items: end;
+  transform: translateY(-45px);
+}
+/*تبلت*/
+@media (max-width: 1023px) {
+  .not-found-card {
+    width: 90%;
+  }
+}
+/*موبایل*/
+@media (max-width: 768px) {
+  .not-found-card {
+    width: 90%;
+  }
+  .cat-image,
+  .error-code-image {
+    width: 80%;
+  }
+  .error-illustration {
+    width: 140px;
+    justify-content: space-between;
+    margin-left: 35px;
+    transform: translateY(-47px);
+  }
+  .error-image {
+    width: 34%;
+  }
+  .ball-image {
+    width: 40%;
+  }
+}

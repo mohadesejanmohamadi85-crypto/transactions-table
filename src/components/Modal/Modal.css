@@ -1,7 +1,6 @@
 .modal-overlay {
   display: flex;
   justify-content: center;
-  align-items: start;
   margin-right: 10px;
   background-color: rgba(0, 0, 0, 0.45);
   z-index: 12;
@@ -16,7 +15,6 @@
   height: auto;
   border-radius: 8px;
   background-color: rgba(255, 255, 255, 1);
-  margin-top: 70px;
   box-shadow: 0 9px 28px rgba(0, 0, 0, 0.05);
   z-index: 3;
 }
@@ -34,11 +32,20 @@
   font-weight: 500;
   font-size: 1rem;
   text-align: start;
+  color: rgba(36, 45, 53, 1);
+}
+.modal-box{
+  height: 600px;
+  display: flex;
+  align-items: center;
+}
+.close-icon-modal{
+  cursor: pointer;
 }
 /*تبلت*/
 @media (max-width: 1023px) {
-  .modal-content {
-    margin-top: 50px;
+  .modal-box{
+    height: 595px;
   }
 }
 /*موبایل*/
@@ -72,5 +79,9 @@
   }
   .line-icon {
     display: block;
+  }
+  .modal-box{
+    width: 100%;
+    height: auto;
   }
 }
