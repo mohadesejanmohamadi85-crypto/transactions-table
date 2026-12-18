@@ -141,6 +141,7 @@ body {
 .delete-icon {
   padding-top: 10px;
   padding-right: 35px;
+  cursor: pointer;
 }
 .empty-transactions {
   display: flex;
