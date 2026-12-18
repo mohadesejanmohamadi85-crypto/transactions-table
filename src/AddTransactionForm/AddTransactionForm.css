@@ -12,13 +12,14 @@
   position: relative;
 }
 .form-label {
-  font-family: 'vazirmatn', sans-serif;
+  font-family: 'vazirmatnFD', sans-serif;
   font-size: 1rem;
   font-weight: 400;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 3px;
+  color: rgba(36, 45, 53, 1);
 }
 .form-input {
   width: 312px;
@@ -26,6 +27,7 @@
   border-radius: 5px;
   border: none;
   border: 1px solid rgba(220, 223, 227, 1);
+  background-color: rgba(255, 255, 255, 1);
 }
 .transaction-icon {
   position: absolute;

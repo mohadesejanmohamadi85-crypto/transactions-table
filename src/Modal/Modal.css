@@ -34,6 +34,7 @@
   font-weight: 500;
   font-size: 1rem;
   text-align: start;
+  color: rgba(36, 45, 53, 1);
 }
 /*تبلت*/
 @media (max-width: 1023px) {

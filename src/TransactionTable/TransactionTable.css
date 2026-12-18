@@ -62,7 +62,7 @@ body {
   width: 100%;
   position: relative;
   display: grid;
-  grid-template-columns: 100px 230px 120px 180px 50px;
+  grid-template-columns: 100px 230px 100px 160px 50px;
   margin: auto;
 }
 .table-head::after {
@@ -97,6 +97,9 @@ body {
   overflow-wrap: break-word;
   margin-top: 10px;
   word-break: break-all;
+  transform: translateX(45px);
+  direction: rtl;
+  margin-right: 40px;
 }
 .transaction-table {
   font-family: 'vazirmatn', sans-serif;
@@ -106,7 +109,7 @@ body {
 }
 .table-row {
   display: grid;
-  grid-template-columns: 128px 140px 170px 200px 50px;
+  grid-template-columns: 128px 140px 170px 170px 120px;
   margin: auto;
   gap: 10px;
 }
@@ -170,17 +173,18 @@ body {
     font-size: 1.0625rem;
   }
   .table-head {
-    grid-template-columns: 0.3fr 0.55fr 0.55fr 0.7fr 100px;
+    grid-template-columns: 0.27fr 0.55fr 0.55fr 0.7fr 100px;
   }
   .table-row {
-    grid-template-columns: 0.5fr 0.4fr 0.8fr 0.8fr 100px;
-  }
-  .table-toolbar {
-    padding: 0 30px;
+    grid-template-columns: 0.45fr 0.4fr 0.8fr 0.8fr 100px;
   }
   .table-head::after {
     width: 97%;
     left: 15px;
+  }
+  .description-cell{
+    transform: translateX(0);
+    margin-right: 0;
   }
 }
 /*موبایل*/
