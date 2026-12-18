@@ -1,7 +1,7 @@
 /*کامبوننت صفحه هزینه ها:مدیریت وضعیت تراکنش با نمایش جدول تراکنش  ها*/
 import { useState, useEffect } from 'react';
-import TransactionTable from '../TransactionTable/TransactionTable';
-import { isValidTransaction } from '../utils/validation';
+import TransactionTable from '../../components/TransactionTable/TransactionTable';
+import { isValidTransaction } from '../../utils/validation';
 const Expenses = () => {
   const [transactionsList, setTransactions] = useState(() => {
     try {

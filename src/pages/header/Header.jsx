@@ -1,5 +1,5 @@
 /*کامبوننت هدر محصول :شامل لوگو و منوی ناوبری که در تمام صفحات مشترک است*/
-import {NavLink} from 'react-router-dom'
+import {NavLink} from 'react-router'
 import './Header.css';
 const Header = () => {
   return (
