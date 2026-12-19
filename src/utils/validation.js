@@ -1,3 +1,6 @@
+/*اضافه کردن اعتبارسنجی داده‌های 
+Local Storage.
+*/
 export const isValidTransaction = (transaction) => {
   if (
     !transaction ||
@@ -9,6 +12,7 @@ export const isValidTransaction = (transaction) => {
   if (
     typeof transaction.date !== 'string' ||
     !transaction.date ||
+    !transaction.id||
     typeof transaction.description !== 'string' ||
     !transaction.description.trim() ||
     !transaction.amount ||

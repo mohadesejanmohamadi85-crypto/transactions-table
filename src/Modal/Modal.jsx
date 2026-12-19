@@ -1,3 +1,4 @@
+/*پیاده‌سازی مودال فرم افزودن تراکنش.*/
 import './Modal.css';
 import AddTransactionForm from '../AddTransactionForm/AddTransactionForm';
 const Modal = ({ addTransaction, handleModal }) => {

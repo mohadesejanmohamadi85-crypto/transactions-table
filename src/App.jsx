@@ -1,3 +1,8 @@
+/*مدیریت 
+State
+ تراکنش‌هاو
+ Local Storage.
+ */
 import { useState, useEffect } from 'react';
 import TransactionTable from './TransactionTable/TransactionTable';
 import { isValidTransaction } from './utils/validation';

@@ -1,3 +1,4 @@
+/*اضافه کردن اعتبارسنجی فرم و مدیریت خطاها.*/
 export const validateType = (type, setTypeError) => {
   if (!type) {
     setTypeError('لطفاً نوع تراکنش را انتخاب کنید');

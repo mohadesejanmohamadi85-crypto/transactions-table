@@ -1,3 +1,4 @@
+/*پیاده‌سازی فرم افزودن تراکنش.*/
 import { useState } from 'react';
 import './AddTransactionForm.css';
 import { validateType, validateAmount, validateDate, validateDescription } from '../utils/formvalidation';

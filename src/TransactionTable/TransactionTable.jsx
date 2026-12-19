@@ -1,3 +1,5 @@
+/*پیاده‌سازی جدول تراکنش‌ها و مدیریت نمایش مودال
+*/
 import './TransactionTable.css';
 import Modal from '../Modal/Modal';
 import { useState } from 'react';
