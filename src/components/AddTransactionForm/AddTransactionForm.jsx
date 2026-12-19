@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import './AddTransactionForm.css';
+import {useContext} from "react";
 import { validateType, validateAmount, validateDate, validateDescription } from '../../utils/formvalidation';
-const AddTransactionForm = ({ addTransaction, handleModal }) => {
+import { TransactionContext } from '../../context/TransactionContext';
+const AddTransactionForm = ({ /*addTransaction,*/ handleModal }) => {
   const [date, setDate] = useState('');
   const [dateError, setDateError] = useState('');
   const [amount, setAmount] = useState('');
@@ -26,9 +28,14 @@ const AddTransactionForm = ({ addTransaction, handleModal }) => {
       type,
       description,
     };
-    addTransaction(newTransaction);
+   /* addTransaction(newTransaction);*/
+    dispatch({
+      type:"ADD-TRANSACTION",
+      payload:newTransaction
+    })
     handleModal(false);
   };
+  const{dispatch} = useContext(TransactionContext)
   return (
     <form className="transaction-form" onSubmit={handleSubmit} noValidate>
       <div className="form-group">

@@ -1,9 +1,9 @@
 function reducer(state, action) {
   switch (action.type) {
     case 'ADD-TRANSACTION':
-      return;
+      return [...state,action.payload]
     case 'DELETE-TRANSACTION':
-      return;
+      return state.filter((item)=>item.id!==action.payload)
     case 'EDIT-TRANSACTION':
       return;
     default:

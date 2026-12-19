@@ -1,15 +1,18 @@
 import './TransactionTable.css';
 import Modal from '../Modal/Modal';
 import { useState } from 'react';
-const TransactionTable = ({ transactionsList, addTransaction, handleDelete }) => {
+import { useContext } from 'react';
+import { TransactionContext } from "../../context/TransactionContext"
+ const TransactionTable=/*({transactionsList, addTransaction, handleDelete})*/() => {
   const [showModal, setShowModal] = useState(false);
   const handleModal = (status) => {
     setShowModal(status);
   };
+  const{state,dispatch}=useContext(TransactionContext)
   return (
     <div className="app-wrapper">
       <div className="table-container">
-        {showModal && <Modal addTransaction={addTransaction} handleModal={handleModal} />}
+        {showModal && <Modal /*addTransaction={addTransaction} */handleModal={handleModal} />}
         <div className="table-toolbar">
           <h1 className="page-title">تراکنش‌ها</h1>
           <button className="add-transaction-btn" onClick={() => handleModal(true)}>
@@ -17,7 +20,7 @@ const TransactionTable = ({ transactionsList, addTransaction, handleDelete }) =>
             افزودن تراکنش
           </button>
         </div>
-        {transactionsList.length === 0 ? (
+        {/*transactionsList*/state.length === 0 ? (
           <div className="empty-transactions">
             <p className="empty-transactions-text">
               <img src="./imgs/icon.png" alt="circle-alert" />
@@ -34,7 +37,7 @@ const TransactionTable = ({ transactionsList, addTransaction, handleDelete }) =>
               <div className="table-header"></div>
             </div>
             <div className="table-body">
-              {transactionsList.map((item) => (
+              {/*transactionsList*/state.map((item) => (
                 <div key={item.id} className="table-row">
                   <div className="table-cell table-date">{item.date}</div>
                   <div className="income table-cell">
@@ -58,7 +61,7 @@ const TransactionTable = ({ transactionsList, addTransaction, handleDelete }) =>
                   <div className="description-cell ">{item.description}</div>
                   <div className="delete-icon-row">
                     <div>
-                      <img src="./imgs/Delete.png" alt="آیکون حذف کردن" className="delete-icon" onClick={() => handleDelete(item.id)} />
+                      <img src="./imgs/Delete.png" alt="آیکون حذف کردن" className="delete-icon" onClick=/*{() => handleDelete(item.id)}*/{()=>{dispatch({type:"DELETE-TRANSACTION",payload:item.id})}} />
                     </div>
                   </div>
                 </div>
