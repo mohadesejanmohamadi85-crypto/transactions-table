@@ -12,10 +12,7 @@ export const validateAmount = (amount, setAmountError) => {
     setAmountError('لطفاً مبلغ را وارد کنید');
     return false;
   }
-  if (
-    Number(amount) <= 0 ||
-    !Number.isInteger(Number(amount))
-  ) {
+  if (Number(amount) <= 0 || !Number.isInteger(Number(amount))) {
     setAmountError('مبلغ باید عدد صحیح و بزرگ‌تر از صفر باشد');
     return false;
   }
@@ -28,10 +25,7 @@ export const validateDate = (date, setDateError) => {
     return false;
   }
   const parts = date.split('/');
-  if (
-    parts.length !== 3 ||
-    !/^[0-9]{4}\/[0-9]{1,2}\/[0-9]{1,2}$/.test(date)
-  ) {
+  if (parts.length !== 3 || !/^[0-9]{4}\/[0-9]{1,2}\/[0-9]{1,2}$/.test(date)) {
     setDateError('فرمت تاریخ صحیح نیست');
     return false;
   }
@@ -56,4 +50,3 @@ export const validateDescription = (description, setDescriptionError) => {
   setDescriptionError('');
   return true;
 };
-

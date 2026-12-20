@@ -102,7 +102,7 @@ const AddTransactionForm = ({ addTransaction, handleModal }) => {
           <div className=" amount-choice">
             <label className="form-label">
               <input
-                className='radio'
+                className="radio"
                 type="radio"
                 name="type"
                 value="expense"
@@ -122,7 +122,18 @@ const AddTransactionForm = ({ addTransaction, handleModal }) => {
         <label className="form-label" htmlFor="transaction-description">
           شرح
         </label>
-        <input className="form-input des-input" type="text" id="transaction-description" name="description" value={description} required onChange={(event) => {setDescription(event.target.value); setDescriptionError('');}} />
+        <input
+          className="form-input des-input"
+          type="text"
+          id="transaction-description"
+          name="description"
+          value={description}
+          required
+          onChange={(event) => {
+            setDescription(event.target.value);
+            setDescriptionError('');
+          }}
+        />
       </div>
       <div className="date-error">{descriptionError}</div>
       <div className="form-actions">
