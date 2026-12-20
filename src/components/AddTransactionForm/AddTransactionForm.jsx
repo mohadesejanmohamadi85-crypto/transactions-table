@@ -1,9 +1,8 @@
-import { useState } from 'react';
+import { useState, useContext } from 'react';
 import './AddTransactionForm.css';
-import {useContext} from "react";
 import { validateType, validateAmount, validateDate, validateDescription } from '../../utils/formvalidation';
 import { TransactionContext } from '../../context/TransactionContext';
-const AddTransactionForm = ({ /*addTransaction,*/ handleModal }) => {
+const AddTransactionForm = ({ handleModal }) => {
   const [date, setDate] = useState('');
   const [dateError, setDateError] = useState('');
   const [amount, setAmount] = useState('');
@@ -28,14 +27,13 @@ const AddTransactionForm = ({ /*addTransaction,*/ handleModal }) => {
       type,
       description,
     };
-   /* addTransaction(newTransaction);*/
     dispatch({
-      type:"ADD-TRANSACTION",
-      payload:newTransaction
-    })
+      type: 'ADD-TRANSACTION',
+      payload: newTransaction,
+    });
     handleModal(false);
   };
-  const{dispatch} = useContext(TransactionContext)
+  const { dispatch } = useContext(TransactionContext);
   return (
     <form className="transaction-form" onSubmit={handleSubmit} noValidate>
       <div className="form-group">
@@ -108,7 +106,7 @@ const AddTransactionForm = ({ /*addTransaction,*/ handleModal }) => {
           <div className=" amount-choice">
             <label className="form-label">
               <input
-                className='radio'
+                className="radio"
                 type="radio"
                 name="type"
                 value="expense"
@@ -128,7 +126,18 @@ const AddTransactionForm = ({ /*addTransaction,*/ handleModal }) => {
         <label className="form-label" htmlFor="transaction-description">
           شرح
         </label>
-        <input className="form-input des-input" type="text" id="transaction-description" name="description" value={description} required onChange={(event) => {setDescription(event.target.value); setDescriptionError('');}} />
+        <input
+          className="form-input des-input"
+          type="text"
+          id="transaction-description"
+          name="description"
+          value={description}
+          required
+          onChange={(event) => {
+            setDescription(event.target.value);
+            setDescriptionError('');
+          }}
+        />
       </div>
       <div className="date-error">{descriptionError}</div>
       <div className="form-actions">
