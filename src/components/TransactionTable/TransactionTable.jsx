@@ -1,6 +1,6 @@
 import './TransactionTable.css';
 import Modal from '../Modal/Modal';
-import { useState,useContext } from 'react';
+import { useState, useContext } from 'react';
 import { TransactionContext } from '../../context/TransactionContext';
 const TransactionTable = () => {
   const [showModal, setShowModal] = useState(false);

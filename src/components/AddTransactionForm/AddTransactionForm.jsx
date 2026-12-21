@@ -11,6 +11,7 @@ const AddTransactionForm = ({ handleModal }) => {
   const [typeError, setTypeError] = useState('');
   const [description, setDescription] = useState('');
   const [descriptionError, setDescriptionError] = useState('');
+  const { dispatch } = useContext(TransactionContext);
   const handleSubmit = (event) => {
     event.preventDefault();
     const isTypeValid = validateType(type, setTypeError);
@@ -33,7 +34,6 @@ const AddTransactionForm = ({ handleModal }) => {
     });
     handleModal(false);
   };
-  const { dispatch } = useContext(TransactionContext);
   return (
     <form className="transaction-form" onSubmit={handleSubmit} noValidate>
       <div className="form-group">
