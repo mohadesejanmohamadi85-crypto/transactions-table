@@ -1,8 +1,7 @@
 import { useState, useContext } from 'react';
 import './AddTransactionForm.css';
-import { validateType, validateAmount, validateDate, validateDescription } from '../../utils/formvalidation';
-import { TransactionContext } from '../../context/TransactionContext';
-const AddTransactionForm = ({ handleModal }) => {
+import { validateType, validateAmount, validateDate, validateDescription } from '../utils/formvalidation';
+const AddTransactionForm = ({ addTransaction, handleModal }) => {
   const [date, setDate] = useState('');
   const [dateError, setDateError] = useState('');
   const [amount, setAmount] = useState('');
