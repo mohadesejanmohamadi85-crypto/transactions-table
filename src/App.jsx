@@ -9,7 +9,7 @@ const App = () => {
     <Routes>
       <Route path="/" element={<Layout />}>
         <Route index element={<Navigate to="/expenses" />}></Route>
-        <Route path="/dashboard" element={<Dashboard />}></Route>
+        <Route path="/dashboard" element={<TransactionProvider><Dashboard /></TransactionProvider>}></Route>
         <Route
           path="/expenses"
           element={
