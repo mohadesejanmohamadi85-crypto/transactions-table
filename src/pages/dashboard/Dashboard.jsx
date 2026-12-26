@@ -28,37 +28,48 @@ const Dashboard = () => {
           <p className={styles.welcomeDescription}>در این بخش می‌توانید وضعیت درآمدها و هزینه‌های خود را مشاهده کنید.</p>
         </div>
       </div>
-      <div>
-        <div>
-          <h2>هزینه این ماه</h2>
-          <img src="./imgs/photo4.png"></img>
+      <div className={styles.statCardsContainer}>
+        <div className={styles.statCard}>
+          <div className={styles.statCardHeader}>
+            <h2 className={styles.statCardTitle}>هزینه این ماه</h2>
+            <p className={styles.statCardValue}>12000</p>
+            <p className={styles.statCardDescription}>مجموع هزینه‌های ماه جاری</p>
+          </div>
+          <div className={styles.statCardIcon}>
+            <img src="./imgs/photo4.png" alt="هزینه" className={styles.statCardImage} />
+          </div>
         </div>
-        <p></p>
-        <p>مجموع هزینه های ماه جاری</p>
-      </div>
-      <div>
-        <div>
-          <h2> درآمد این ماه</h2>
-          <img src="./imgs/photo5.png"></img>
+        <div className={styles.statCard}>
+          <div className={styles.statCardHeader}>
+            <h2 className={styles.statCardTitle}>درآمد این ماه</h2>
+            <p className={styles.statCardValue}>1200</p>
+            <p className={styles.statCardDescription}>مجموع درآمدهای ماه جاری</p>
+          </div>
+
+          <div className={styles.statCardIcon}>
+            <img src="./imgs/photo5.png" alt="درآمد" className={styles.statCardImage} />
+          </div>
         </div>
-        <p></p>
-        <p>محموع درآمدهای ماه جاری</p>
-      </div>
-      <div>
-        <div>
-          <h2>تراز مالی</h2>
-          <img></img>
+        <div className={styles.statCard}>
+          <div className={styles.statCardHeader}>
+            <h2 className={styles.statCardTitle}>تراز مالی</h2>
+            <p className={styles.statCardValue}>12000</p>
+            <p className={styles.statCardDescription}>مجموع درآمد کل منهای هزینه کل</p>
+          </div>
+          <div className={styles.statCardIcon}>
+            <img src="./imgs/photo6.png" alt="تراز مالی" className={styles.statCardImage} />
+          </div>
         </div>
-        <p></p>
-        <p>مجموع درآمد کل منهای هزینه کل</p>
-      </div>
-      <div>
-        <div>
-          <h2>تعداد تراکنش ها</h2>
-          <img></img>
+        <div className={styles.statCard}>
+          <div className={styles.statCardHeader}>
+            <h2 className={styles.statCardTitle}>تعداد تراکنش‌ها</h2>
+            <p className={styles.statCardValue}>12000</p>
+            <p className={styles.statCardDescription}>تعداد کل تراکنش‌های ثبت‌شده</p>
+          </div>
+          <div className={styles.statCardIcon}>
+            <img src="./imgs/photo7.png" alt="تعداد تراکنش‌ها" className={styles.statCardImage} />
+          </div>
         </div>
-        <p></p>
-        <p>تعداد کل تراکنش های ثبت شده</p>
       </div>
     </div>
   );

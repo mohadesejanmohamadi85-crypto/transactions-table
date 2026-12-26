@@ -5,7 +5,9 @@
 .dashboardContainer {
   width: 100%;
   display: flex;
+  flex-direction: column;
   justify-content: center;
+
   align-items: center;
   background-color: rgba(220, 223, 227, 1);
 }
@@ -45,7 +47,7 @@
 .welcomeTitle {
   font-family: 'vazirmatn', sans-serif;
   font-size: 30px;
-  color: white;
+   color: #54258F;
 }
 .welcomeDescription {
   font-family: 'vazirmatn', sans-serif;
@@ -83,6 +85,49 @@
   height: 60px;
   border: 10px solid rgb(74, 74, 222);
   border-radius: 8px;
+}
+.statCardImage {
+  width: 90px;
+  height: 90px;
+}
+.statCardsContainer {
+  width: 80%;
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+.statCard {
+  background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 55%, #a78bfa 100%);
+  border-radius: 10px;
+  display: flex;
+  padding: 25px 15px;
+  align-items: center;
+  gap: 20px;
+}
+.statCardHeader {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.statCardIcon {
+  width: 90px;
+  height: 90px;
+  border: 8px solid rgba(12, 12, 109, 0.982);
+  border-radius: 8px;
+}
+.statCardTitle,
+.statCardDescription {
+  font-family: 'vazirmatn', sans-serif;
+  color: rgba(12, 12, 109, 0.982);
+  font-size: 18px;
+}
+.statCardDescription {
+  font-size: 13px;
+}
+.statCardValue {
+  color: #54258f;
+  font-size: 25px;
 }
 /*تبلت*/
 @media (max-width: 1023px) {
