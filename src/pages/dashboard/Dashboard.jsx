@@ -33,7 +33,7 @@ const Dashboard = () => {
           <div className={styles.statCardHeader}>
             <h2 className={styles.statCardTitle}>هزینه این ماه</h2>
             <p className={styles.statCardValue}>12000</p>
-            <p className={styles.statCardDescription}>مجموع هزینه‌های ماه جاری</p>
+            <p className={styles.statCardDescription}>مجموع هزینه‌های ثبت شده در ماه جاری</p>
           </div>
           <div className={styles.statCardIcon}>
             <img src="./imgs/photo4.png" alt="هزینه" className={styles.statCardImage} />
@@ -43,7 +43,7 @@ const Dashboard = () => {
           <div className={styles.statCardHeader}>
             <h2 className={styles.statCardTitle}>درآمد این ماه</h2>
             <p className={styles.statCardValue}>1200</p>
-            <p className={styles.statCardDescription}>مجموع درآمدهای ماه جاری</p>
+            <p className={styles.statCardDescription}>مجموع درآمدهای ثبت شده در ماه جاری</p>
           </div>
 
           <div className={styles.statCardIcon}>
@@ -52,9 +52,9 @@ const Dashboard = () => {
         </div>
         <div className={styles.statCard}>
           <div className={styles.statCardHeader}>
-            <h2 className={styles.statCardTitle}>تراز مالی</h2>
+            <h2 className={styles.statCardTitle}>تراز مالی این ماه</h2>
             <p className={styles.statCardValue}>12000</p>
-            <p className={styles.statCardDescription}>مجموع درآمد کل منهای هزینه کل</p>
+            <p className={styles.statCardDescription}>اختلاف مجموع درآمد و هزینه ماه جاری</p>
           </div>
           <div className={styles.statCardIcon}>
             <img src="./imgs/photo6.png" alt="تراز مالی" className={styles.statCardImage} />
@@ -62,15 +62,37 @@ const Dashboard = () => {
         </div>
         <div className={styles.statCard}>
           <div className={styles.statCardHeader}>
-            <h2 className={styles.statCardTitle}>تعداد تراکنش‌ها</h2>
+            <h2 className={styles.statCardTitle}>تعداد تراکنش‌های ماه جاری</h2>
             <p className={styles.statCardValue}>12000</p>
-            <p className={styles.statCardDescription}>تعداد کل تراکنش‌های ثبت‌شده</p>
+            <p className={styles.statCardDescription}>تعداد کل تراکنش‌های ثبت‌شده در ماه جاری</p>
           </div>
           <div className={styles.statCardIcon}>
             <img src="./imgs/photo7.png" alt="تعداد تراکنش‌ها" className={styles.statCardImage} />
           </div>
         </div>
       </div>
+      <div className={styles.totalSummaryCard}>
+          <h2 className={styles.totalSummaryTitle}>خلاصه وضعیت مالی کل</h2>
+          <hr className={styles.bottomLine}/>
+          <div className={styles.totalSummaryContent}>
+            <div className={styles.totalSummaryItem}>
+              <h3 className={styles.totalSummaryLabel}>مجموع کل درآمدها</h3>
+              <p className={styles.totalSummaryValue}></p>
+            </div>
+            <div className={styles.totalSummaryItem}>
+              <h3 className={styles.totalSummaryLabel}>مجموع کل هزینه‌ها</h3>
+              <p className={styles.totalSummaryValue}></p>
+            </div>
+            <div className={styles.totalSummaryItem}>
+              <h3 className={styles.totalSummaryLabel}>تراز مالی کل</h3>
+              <p className={styles.totalSummaryValue}></p>
+            </div>
+            <div className={styles.totalSummaryItem}>
+              <h3 className={styles.totalSummaryLabel}>تعداد کل تراکنش‌ها</h3>
+              <p className={styles.totalSummaryValue}></p>
+            </div>
+          </div>
+        </div>
     </div>
   );
 };
