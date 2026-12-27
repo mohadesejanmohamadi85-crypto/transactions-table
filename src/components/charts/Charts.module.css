@@ -1,0 +1,20 @@
+.chartContainer{
+   background: linear-gradient(135deg, #8353cf 0%, #7d6aaa 55%, #aa9fcb 100%);
+    width: 50%;
+    min-height: 340px;
+    padding: 30px 40px 0 20px;
+    margin-top: 20px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.emptyChartMessage{
+    color: rgb(42, 71, 165);
+    font-size: 20px;
+}
+@media(max-width:768px){
+    .chartContainer{
+        width:77%;
+    }
+}

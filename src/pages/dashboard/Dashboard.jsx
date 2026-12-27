@@ -1,9 +1,15 @@
 /*کامبوننت صفحه داشبورد*/
 import styles from './Dashboard.module.css';
+import { calculateMonthlyStats } from '../../utils/financialCalculations';
 import { TransactionContext } from '../../context/TransactionContext';
 import { useContext } from 'react';
+import IncomeExpenseChart from '../../components/charts/IncomeExpenseChart';
+import { getTotalStats } from '../../utils/financialCalculations';
+import { formatNumber } from '../../utils/formatNumber';
 const Dashboard = () => {
   const { state } = useContext(TransactionContext);
+  const mothlyStates = calculateMonthlyStats(state);
+  const totalStates = getTotalStats(state);
   return (
     <div className={styles.dashboardContainer}>
       <div className={styles.dashboardContent}>
@@ -32,7 +38,7 @@ const Dashboard = () => {
         <div className={styles.statCard}>
           <div className={styles.statCardHeader}>
             <h2 className={styles.statCardTitle}>هزینه این ماه</h2>
-            <p className={styles.statCardValue}>12000</p>
+            <p className={styles.statCardValue}>{formatNumber(mothlyStates.monthlyExpense)}</p>
             <p className={styles.statCardDescription}>مجموع هزینه‌های ثبت شده در ماه جاری</p>
           </div>
           <div className={styles.statCardIcon}>
@@ -42,10 +48,9 @@ const Dashboard = () => {
         <div className={styles.statCard}>
           <div className={styles.statCardHeader}>
             <h2 className={styles.statCardTitle}>درآمد این ماه</h2>
-            <p className={styles.statCardValue}>1200</p>
+            <p className={styles.statCardValue}>{formatNumber(mothlyStates.monthlyIncome)}</p>
             <p className={styles.statCardDescription}>مجموع درآمدهای ثبت شده در ماه جاری</p>
           </div>
-
           <div className={styles.statCardIcon}>
             <img src="./imgs/photo5.png" alt="درآمد" className={styles.statCardImage} />
           </div>
@@ -53,7 +58,7 @@ const Dashboard = () => {
         <div className={styles.statCard}>
           <div className={styles.statCardHeader}>
             <h2 className={styles.statCardTitle}>تراز مالی این ماه</h2>
-            <p className={styles.statCardValue}>12000</p>
+            <p className={styles.statCardValue}>{formatNumber(mothlyStates.monthlyBalance)}</p>
             <p className={styles.statCardDescription}>اختلاف مجموع درآمد و هزینه ماه جاری</p>
           </div>
           <div className={styles.statCardIcon}>
@@ -62,8 +67,8 @@ const Dashboard = () => {
         </div>
         <div className={styles.statCard}>
           <div className={styles.statCardHeader}>
-            <h2 className={styles.statCardTitle}>تعداد تراکنش‌های ماه جاری</h2>
-            <p className={styles.statCardValue}>12000</p>
+            <h2 className={styles.statCardTitle}>تعداد تراکنش ها</h2>
+            <p className={styles.statCardValue}>{mothlyStates.monthlyTransactionCount}</p>
             <p className={styles.statCardDescription}>تعداد کل تراکنش‌های ثبت‌شده در ماه جاری</p>
           </div>
           <div className={styles.statCardIcon}>
@@ -72,27 +77,28 @@ const Dashboard = () => {
         </div>
       </div>
       <div className={styles.totalSummaryCard}>
-          <h2 className={styles.totalSummaryTitle}>خلاصه وضعیت مالی کل</h2>
-          <hr className={styles.bottomLine}/>
-          <div className={styles.totalSummaryContent}>
-            <div className={styles.totalSummaryItem}>
-              <h3 className={styles.totalSummaryLabel}>مجموع کل درآمدها</h3>
-              <p className={styles.totalSummaryValue}></p>
-            </div>
-            <div className={styles.totalSummaryItem}>
-              <h3 className={styles.totalSummaryLabel}>مجموع کل هزینه‌ها</h3>
-              <p className={styles.totalSummaryValue}></p>
-            </div>
-            <div className={styles.totalSummaryItem}>
-              <h3 className={styles.totalSummaryLabel}>تراز مالی کل</h3>
-              <p className={styles.totalSummaryValue}></p>
-            </div>
-            <div className={styles.totalSummaryItem}>
-              <h3 className={styles.totalSummaryLabel}>تعداد کل تراکنش‌ها</h3>
-              <p className={styles.totalSummaryValue}></p>
-            </div>
+        <h2 className={styles.totalSummaryTitle}>خلاصه وضعیت مالی کل</h2>
+        <hr className={styles.bottomLine} />
+        <div className={styles.totalSummaryContent}>
+          <div className={styles.totalSummaryItem}>
+            <h3 className={styles.totalSummaryLabel}>مجموع کل درآمدها</h3>
+            <p className={styles.totalSummaryValue}>{formatNumber(totalStates.totalIncome)}</p>
+          </div>
+          <div className={styles.totalSummaryItem}>
+            <h3 className={styles.totalSummaryLabel}>مجموع کل هزینه‌ها</h3>
+            <p className={styles.totalSummaryValue}>{formatNumber(totalStates.totalExpense)}</p>
+          </div>
+          <div className={styles.totalSummaryItem}>
+            <h3 className={styles.totalSummaryLabel}>تراز مالی کل</h3>
+            <p className={styles.totalSummaryValue}>{formatNumber(totalStates.totalBalance)}</p>
+          </div>
+          <div className={styles.totalSummaryItem}>
+            <h3 className={styles.totalSummaryLabel}>تعداد کل تراکنش‌ها</h3>
+            <p className={styles.totalSummaryValue}>{totalStates.totalTransactionCount}</p>
           </div>
         </div>
+      </div>
+      <IncomeExpenseChart />
     </div>
   );
 };
