@@ -6,6 +6,7 @@ import { useContext } from 'react';
 import IncomeExpenseChart from '../../components/charts/IncomeExpenseChart';
 import { getTotalStats } from '../../utils/financialCalculations';
 import { formatNumber } from '../../utils/formatNumber';
+import  IncomeExpensePieChart from "../../components/charts/IncomeExpensePieChart"
 const Dashboard = () => {
   const { state } = useContext(TransactionContext);
   const mothlyStates = calculateMonthlyStats(state);
@@ -98,7 +99,10 @@ const Dashboard = () => {
           </div>
         </div>
       </div>
+      <div className={styles.chartsContainer}>
       <IncomeExpenseChart />
+      <IncomeExpensePieChart />
+      </div>
     </div>
   );
 };

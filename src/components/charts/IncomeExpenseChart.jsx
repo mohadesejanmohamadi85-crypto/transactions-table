@@ -48,9 +48,9 @@ const IncomeExpenseChart = () => {
         <p className={Styles.emptyChartMessage}>هنوز تراکنشی ثبت نشده است؛ برای مشاهده نمودار، اولین تراکنش خود را ثبت کنید.</p>
       ) : (
         <ResponsiveContainer width="100%" height={400}>
-          <BarChart data={chartData} margin={{ left:20, top: 25 }} >
+          <BarChart data={chartData} margin={{ left: 20, top: 25 }}>
             <XAxis dataKey="month" stroke="#4c297aff" tick={{ fill: '#ffffff', fontFamily: 15 }} tickLine={false} />
-            <YAxis stroke="#341d62ff" tick={{fill: '#ffffff', fontFamily: 15}} tickMargin={70} tickLine={false} padding={{ bottom: 3 }} tickFormatter={formatNumber} />
+            <YAxis stroke="#341d62ff" tick={{ fill: '#ffffff', fontFamily: 15 }} tickMargin={70} tickLine={false} padding={{ bottom: 3 }} tickFormatter={formatNumber} />
             <Tooltip />
             <Bar dataKey="income" fill="#73346aff" name="درآمد" barSize={40} />
             <Bar dataKey="expense" fill="#c42c4dff" name="هزینه" barSize={40} />
