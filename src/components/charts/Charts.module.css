@@ -1,8 +1,9 @@
 .chartContainer {
+  direction: rtl;
   background: linear-gradient(135deg, #53cfbf 0%, #33137e63 55%, #2e1774 100%);
   width: 50%;
   min-height: 340px;
-  padding: 30px 40px 0 20px;
+  padding: 30px 40px 20px 20px;
   margin-top: 20px;
   border-radius: 18px;
   display: flex;

@@ -1,12 +1,15 @@
+/*نمایش سهم کل هزینه و درامد به صورت جدا با استفاده از نمودار دایره ای*/
 import { TransactionContext } from '../../context/TransactionContext';
-import { useContext } from 'react';
+import { useContext, useMemo } from 'react';
 import { getTotalStats } from '../../utils/financialCalculations';
 import { formatNumber } from '../../utils/formatNumber';
 import { ResponsiveContainer, PieChart, Pie, Tooltip, Legend } from 'recharts';
 import Styles from './Charts.module.css';
 const IncomeExpensePieChart = () => {
   const { state } = useContext(TransactionContext);
-  const totalStats = getTotalStats(state);
+  const totalStats = useMemo(() => {
+    return getTotalStats(state);
+  }, [state]);
   const chartData = [
     {
       name: 'درآمد',

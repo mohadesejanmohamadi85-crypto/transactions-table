@@ -2,15 +2,19 @@
 import styles from './Dashboard.module.css';
 import { calculateMonthlyStats } from '../../utils/financialCalculations';
 import { TransactionContext } from '../../context/TransactionContext';
-import { useContext } from 'react';
+import { useContext, useMemo } from 'react';
 import IncomeExpenseChart from '../../components/charts/IncomeExpenseChart';
 import { getTotalStats } from '../../utils/financialCalculations';
 import { formatNumber } from '../../utils/formatNumber';
-import  IncomeExpensePieChart from "../../components/charts/IncomeExpensePieChart"
+import IncomeExpensePieChart from '../../components/charts/IncomeExpensePieChart';
 const Dashboard = () => {
   const { state } = useContext(TransactionContext);
-  const mothlyStates = calculateMonthlyStats(state);
-  const totalStates = getTotalStats(state);
+  const mothlyStates = useMemo(() => {
+    return calculateMonthlyStats(state);
+  }, [state]);
+  const totalStates = useMemo(() => {
+    return getTotalStats(state);
+  }, [state]);
   return (
     <div className={styles.dashboardContainer}>
       <div className={styles.dashboardContent}>
@@ -100,8 +104,8 @@ const Dashboard = () => {
         </div>
       </div>
       <div className={styles.chartsContainer}>
-      <IncomeExpenseChart />
-      <IncomeExpensePieChart />
+        <IncomeExpenseChart />
+        <IncomeExpensePieChart />
       </div>
     </div>
   );

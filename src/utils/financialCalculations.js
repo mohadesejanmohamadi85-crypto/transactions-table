@@ -1,3 +1,4 @@
+/*محاسیه امار مالی*/
 export const calculateMonthlyStats = (state) => {
   const today = new Date();
   const persianToday = today.toLocaleDateString('en-US-u-ca-persian').replace('AP', '');

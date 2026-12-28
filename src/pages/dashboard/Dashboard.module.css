@@ -2,16 +2,17 @@
   margin: 0;
   padding: 0;
 }
-body{
-    background-color: rgba(220, 223, 227, 1);
-    width: 100%;
+body {
+  background-color: rgba(220, 223, 227, 1);
+  width: 100%;
 }
 .dashboardContainer {
   width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;}
+  align-items: center;
+}
 .dashboardContent {
   width: 95%;
   margin: auto;
@@ -178,26 +179,26 @@ body{
   word-break: break-all;
   font-size: 18px;
 }
-.chartsContainer{
-    width:95%;
-    display: flex;
-    gap: 20px;
+.chartsContainer {
+  width: 95%;
+  display: flex;
+  gap: 20px;
 }
 /*تبلت*/
 @media (max-width: 1023px) {
   .dashboardContent {
     width: 90%;
   }
-  .statCardsContainer{
+  .statCardsContainer {
     width: 90%;
   }
   .statCard {
     flex-direction: column;
   }
-  .totalSummaryCard{
+  .totalSummaryCard {
     width: 85%;
   }
-  .chartsContainer{
+  .chartsContainer {
     width: 90%;
   }
 }
@@ -253,10 +254,10 @@ body{
     font-size: 15px;
     max-width: 200px;
   }
-  .totalSummaryValue{
+  .totalSummaryValue {
     max-width: 100px;
   }
-  .chartsContainer{
+  .chartsContainer {
     width: 100%;
     flex-direction: column;
     align-items: center;

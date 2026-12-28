@@ -1,3 +1,6 @@
+/*نمایش و مقایسه کل هزینه و درامد هر ماه
+با استفاده از نمودار میله ای
+*/
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
 import { TransactionContext } from '../../context/TransactionContext';
 import { useContext } from 'react';
@@ -49,8 +52,8 @@ const IncomeExpenseChart = () => {
       ) : (
         <ResponsiveContainer width="100%" height={400}>
           <BarChart data={chartData} margin={{ left: 20, top: 25 }}>
-            <XAxis dataKey="month" stroke="#4c297aff" tick={{ fill: '#ffffff', fontFamily: 15 }} tickLine={false} />
-            <YAxis stroke="#341d62ff" tick={{ fill: '#ffffff', fontFamily: 15 }} tickMargin={70} tickLine={false} padding={{ bottom: 3 }} tickFormatter={formatNumber} />
+            <XAxis dataKey="month" stroke="#4c297aff" tick={{ fill: '#ffefefff', fontFamily: 15 }} tickLine={false} />
+            <YAxis stroke="#341d62ff" tick={{ fill: '#1d1414ff', fontFamily: 15 }} tickMargin={70} tickLine={false} padding={{ bottom: 3 }} tickFormatter={formatNumber} />
             <Tooltip />
             <Bar dataKey="income" fill="#73346aff" name="درآمد" barSize={40} />
             <Bar dataKey="expense" fill="#c42c4dff" name="هزینه" barSize={40} />
