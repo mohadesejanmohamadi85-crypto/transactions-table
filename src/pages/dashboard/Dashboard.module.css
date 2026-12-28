@@ -134,6 +134,7 @@ body {
   font-size: 25px;
   max-width: 200px;
   word-break: break-all;
+  direction: rtl;
 }
 .totalSummaryCard {
   margin-top: 20px;
