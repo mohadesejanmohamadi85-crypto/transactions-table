@@ -31,15 +31,14 @@ const IncomeExpenseChart = () => {
         expense: 0,
       };
     }
-    console.log(item.type, item.amount);
     if (item.type === 'income') {
       result[monthNumber].income += Number(item.amount);
     } else if (item.type === 'expense') {
       result[monthNumber].expense += Number(item.amount);
     }
-    console.log(result);
     return result;
   }, {});
+  console.log('mmmm', monthlyData);
   const chartData = Object.entries(monthlyData).map(([month, values]) => ({
     month: months[Number(month)],
     income: values.income,
@@ -52,11 +51,20 @@ const IncomeExpenseChart = () => {
       ) : (
         <ResponsiveContainer width="100%" height={400}>
           <BarChart data={chartData} margin={{ left: 20, top: 25 }}>
-            <XAxis dataKey="month" stroke="#4c297aff" tick={{ fill: '#ffefefff', fontFamily: 15 }} tickLine={false} />
-            <YAxis stroke="#341d62ff" tick={{ fill: '#1d1414ff', fontFamily: 15 }} tickMargin={70} tickLine={false} padding={{ bottom: 3 }} tickFormatter={formatNumber} />
-            <Tooltip />
-            <Bar dataKey="income" fill="#73346aff" name="درآمد" barSize={40} />
-            <Bar dataKey="expense" fill="#c42c4dff" name="هزینه" barSize={40} />
+            <XAxis dataKey="month" stroke="#334155" tick={{ fill: '#e2e8f0', fontSize: 15 }} tickLine={false} />
+            <YAxis stroke="#334155" tick={{ fill: '#cbd5e1', fontSize: 15 }} tickMargin={70} tickLine={false} padding={{ bottom: 3 }} tickFormatter={formatNumber} />
+            <Tooltip
+              contentStyle={{
+                backgroundColor: '#1e293b',
+                border: '1px solid #38bdf8',
+                borderRadius: '12px',
+                color: '#f8fafc',
+              }}
+              itemStyle={{ color: '#e2e8f0' }}
+              labelStyle={{ color: '#38bdf8', fontWeight: 'bold' }}
+            />
+            <Bar dataKey="income" fill="#38bdf8" name="درآمد" barSize={40} radius={[6, 6, 0, 0]} />
+            <Bar dataKey="expense" fill="#f43f5e" name="هزینه" barSize={40} radius={[6, 6, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       )}

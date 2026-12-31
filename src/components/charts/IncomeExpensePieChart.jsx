@@ -14,12 +14,12 @@ const IncomeExpensePieChart = () => {
     {
       name: 'درآمد',
       value: totalStats.totalIncome,
-      fill: '#73346aff',
+      fill: '#38bdf8',
     },
     {
       name: 'هزینه',
       value: totalStats.totalExpense,
-      fill: '#c42c4dff',
+      fill: '#f43f5e',
     },
   ];
   return (

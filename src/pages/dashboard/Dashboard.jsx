@@ -22,19 +22,13 @@ const Dashboard = () => {
           <div className={styles.headerTop}>
             <span className={styles.dashboardTitle}>داشبورد</span>
             <div className={styles.dashboardActions}>
-              <div className={styles.themeIconBox}>
-                <img className={styles.themeIcon} alt="تغییر تم" src="./imgs/photo1.png" />
-              </div>
-              <div className={styles.notificationIconBox}>
-                <img className={styles.notificationIcon} alt="اعلان‌ها" src="./imgs/photo2.png" />
-              </div>
+                <img className={styles.themeIcon} alt="تغییر تم" src="./imgs/1.png" />
+                <img className={styles.notificationIcon} alt="اعلان‌ها" src="./imgs/2.png" />
             </div>
           </div>
           <div className={styles.welcomeContent}>
             <h1 className={styles.welcomeTitle}>به داشبورد مالی خوش آمدید!</h1>
-            <div className={styles.welcomeIconBox}>
-              <img className={styles.welcomeIcon} src="./imgs/photo3.png" alt="ایکون خوش امادگویی" />
-            </div>
+              <img className={styles.welcomeIcon} src="./imgs/3.png" alt="ایکون خوش امادگویی" />
           </div>
           <p className={styles.welcomeDescription}>در این بخش می‌توانید وضعیت درآمدها و هزینه‌های خود را مشاهده کنید.</p>
         </div>
@@ -46,9 +40,7 @@ const Dashboard = () => {
             <p className={styles.statCardValue}>{formatNumber(mothlyStates.monthlyExpense)}</p>
             <p className={styles.statCardDescription}>مجموع هزینه‌های ثبت شده در ماه جاری</p>
           </div>
-          <div className={styles.statCardIcon}>
-            <img src="./imgs/photo4.png" alt="هزینه" className={styles.statCardImage} />
-          </div>
+            <img src="./imgs/4.png" alt="هزینه" className={styles.statCardImage} />
         </div>
         <div className={styles.statCard}>
           <div className={styles.statCardHeader}>
@@ -56,9 +48,7 @@ const Dashboard = () => {
             <p className={styles.statCardValue}>{formatNumber(mothlyStates.monthlyIncome)}</p>
             <p className={styles.statCardDescription}>مجموع درآمدهای ثبت شده در ماه جاری</p>
           </div>
-          <div className={styles.statCardIcon}>
-            <img src="./imgs/photo5.png" alt="درآمد" className={styles.statCardImage} />
-          </div>
+            <img src="./imgs/5.png" alt="درآمد" className={styles.statCardImage} />
         </div>
         <div className={styles.statCard}>
           <div className={styles.statCardHeader}>
@@ -66,9 +56,7 @@ const Dashboard = () => {
             <p className={styles.statCardValue}>{formatNumber(mothlyStates.monthlyBalance)}</p>
             <p className={styles.statCardDescription}>اختلاف مجموع درآمد و هزینه ماه جاری</p>
           </div>
-          <div className={styles.statCardIcon}>
-            <img src="./imgs/photo6.png" alt="تراز مالی" className={styles.statCardImage} />
-          </div>
+            <img src="./imgs/6.png" alt="تراز مالی" className={styles.statCardImage} />
         </div>
         <div className={styles.statCard}>
           <div className={styles.statCardHeader}>
@@ -76,9 +64,7 @@ const Dashboard = () => {
             <p className={styles.statCardValue}>{mothlyStates.monthlyTransactionCount}</p>
             <p className={styles.statCardDescription}>تعداد کل تراکنش‌های ثبت‌شده در ماه جاری</p>
           </div>
-          <div className={styles.statCardIcon}>
-            <img src="./imgs/photo7.png" alt="تعداد تراکنش‌ها" className={styles.statCardImage} />
-          </div>
+            <img src="./imgs/7.png" alt="تعداد تراکنش‌ها" className={styles.statCardImage} />
         </div>
       </div>
       <div className={styles.totalSummaryCard}>
