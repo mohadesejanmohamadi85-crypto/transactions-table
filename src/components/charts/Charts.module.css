@@ -1,0 +1,21 @@
+.chartContainer {
+  direction: rtl;
+  background-color: #1e293b;
+  width: 50%;
+  min-height: 340px;
+  padding: 30px 40px 20px 20px;
+  margin-top: 20px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.emptyChartMessage {
+  color: #cbd5e1;
+  font-size: 20px;
+}
+@media (max-width: 768px) {
+  .chartContainer {
+    width: 77%;
+  }
+}
